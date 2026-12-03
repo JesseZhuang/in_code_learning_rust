@@ -43,3 +43,4 @@ pub mod shortest_alternating_paths;
 mod smallest_string_with_swaps;
 pub mod coloring_a_border;
 pub mod jump_game_iii;
+pub mod last_day_where_you_can_still_cross;
