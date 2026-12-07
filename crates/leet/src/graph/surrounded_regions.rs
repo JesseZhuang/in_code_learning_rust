@@ -188,16 +188,8 @@ mod tests {
 
     #[test]
     fn test_inner_surrounded_3x3() {
-        let input: &[&[char]] = &[
-            &['X', 'X', 'X'],
-            &['X', 'O', 'X'],
-            &['X', 'X', 'X'],
-        ];
-        let expected: &[&[char]] = &[
-            &['X', 'X', 'X'],
-            &['X', 'X', 'X'],
-            &['X', 'X', 'X'],
-        ];
+        let input: &[&[char]] = &[&['X', 'X', 'X'], &['X', 'O', 'X'], &['X', 'X', 'X']];
+        let expected: &[&[char]] = &[&['X', 'X', 'X'], &['X', 'X', 'X'], &['X', 'X', 'X']];
         run_both(input, expected);
     }
 

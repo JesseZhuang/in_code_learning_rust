@@ -155,11 +155,8 @@ mod tests {
     #[test]
     fn test_single_char() {
         // a -> c = 2
-        let result = Solution::ladder_length(
-            "a".to_string(),
-            "c".to_string(),
-            to_vec(&["a", "b", "c"]),
-        );
+        let result =
+            Solution::ladder_length("a".to_string(), "c".to_string(), to_vec(&["a", "b", "c"]));
         assert_eq!(result, 2);
     }
 
@@ -176,11 +173,8 @@ mod tests {
     #[test]
     fn test_direct_neighbor() {
         // hot -> dot = 2
-        let result = Solution::ladder_length(
-            "hot".to_string(),
-            "dot".to_string(),
-            to_vec(&["dot"]),
-        );
+        let result =
+            Solution::ladder_length("hot".to_string(), "dot".to_string(), to_vec(&["dot"]));
         assert_eq!(result, 2);
     }
 

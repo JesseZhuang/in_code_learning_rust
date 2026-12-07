@@ -18,7 +18,7 @@ mod tests {
     fn test_tuples() {
         let tuple_of_tuples = ((1u8, 2u16, 2u32), (4u64, -1i8), -2i16);
         println!("{:?}", tuple_of_tuples); //((1, 2, 2), (4, -1), -2)
-        assert_eq!(1, tuple_of_tuples.0.0);
+        assert_eq!(1, tuple_of_tuples.0 .0);
         assert_eq!(1, (1u32,).0);
         assert_eq!(1, (1u32)); // integer, not tuple
         assert_eq!((1, 2,), reverse_tuple((2, 1)));

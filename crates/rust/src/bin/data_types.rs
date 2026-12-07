@@ -59,7 +59,9 @@ enum List {
 }
 
 impl List {
-    fn new() -> List { Nil }
+    fn new() -> List {
+        Nil
+    }
 
     fn prepend(self, elem: u32) -> List {
         Cons(elem, Box::new(self))
@@ -113,7 +115,7 @@ mod tests {
             WebEvent::Click { x: 23, y: 42 },
             WebEvent::PageLoad,
             WebEvent::PageUnload,
-            WebEvent::KeyPress('p')
+            WebEvent::KeyPress('p'),
         ];
         for e in events {
             let es = event_description(e);
@@ -176,7 +178,9 @@ mod tests {
         assert_eq!(((1 << 8) - 1) as u8, u8::MAX);
         assert_eq!(255, u8::MAX);
         // for any non-zero u8, leading zeroes + ilog2 == 7
-        for i in 1..255 as u8 { assert_eq!(i.ilog2() + i.leading_zeros(), 8 - 1); }
+        for i in 1..255 as u8 {
+            assert_eq!(i.ilog2() + i.leading_zeros(), 8 - 1);
+        }
         assert_eq!(0u8.leading_zeros(), 8);
     }
 }

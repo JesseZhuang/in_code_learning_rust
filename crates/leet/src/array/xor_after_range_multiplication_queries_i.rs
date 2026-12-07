@@ -5,7 +5,10 @@ pub struct Solution;
 const MOD: i64 = 1_000_000_007;
 
 impl Solution {
-    pub fn xor_after_range_multiplication_queries(mut nums: Vec<i32>, queries: Vec<Vec<i32>>) -> i32 {
+    pub fn xor_after_range_multiplication_queries(
+        mut nums: Vec<i32>,
+        queries: Vec<Vec<i32>>,
+    ) -> i32 {
         for q in &queries {
             let (l, r, k, v) = (q[0] as usize, q[1] as usize, q[2] as usize, q[3] as i64);
             let mut idx = l;
@@ -26,10 +29,7 @@ mod tests {
     fn test_example1() {
         assert_eq!(
             4,
-            Solution::xor_after_range_multiplication_queries(
-                vec![1, 1, 1],
-                vec![vec![0, 2, 1, 4]]
-            )
+            Solution::xor_after_range_multiplication_queries(vec![1, 1, 1], vec![vec![0, 2, 1, 4]])
         );
     }
 

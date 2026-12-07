@@ -82,7 +82,13 @@ mod tests {
         assert_eq!(Solution::can_partition_bitset(vec![2, 2, 1, 1]), true);
         assert_eq!(Solution::can_partition_bitset(vec![1]), false);
         assert_eq!(Solution::can_partition_bitset(vec![100]), false);
-        assert_eq!(Solution::can_partition_bitset(vec![1, 2, 3, 4, 5, 6, 7]), true);
-        assert_eq!(Solution::can_partition_bitset(vec![14, 9, 8, 4, 3, 2]), true);
+        assert_eq!(
+            Solution::can_partition_bitset(vec![1, 2, 3, 4, 5, 6, 7]),
+            true
+        );
+        assert_eq!(
+            Solution::can_partition_bitset(vec![14, 9, 8, 4, 3, 2]),
+            true
+        );
     }
 }

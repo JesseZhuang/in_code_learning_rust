@@ -2,7 +2,6 @@ use crate::structs::tree_node::TreeNode;
 use std::cell::RefCell;
 use std::cmp::max;
 /// lc 124
-
 use std::rc::Rc;
 
 impl Solution {
@@ -69,7 +68,8 @@ mod tests {
     }
 
     fn tree(vals: &[i32]) -> Option<Rc<RefCell<TreeNode>>> {
-        let opts: Vec<Option<i32>> = vals.iter()
+        let opts: Vec<Option<i32>> = vals
+            .iter()
             .map(|&v| if v == i32::MIN { None } else { Some(v) })
             .collect();
         build_tree(&opts)

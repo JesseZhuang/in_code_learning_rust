@@ -1,7 +1,5 @@
 /// lc 2416
-
 use crate::structs::trie_node::TrieNode;
-
 
 struct Solution {}
 
@@ -9,7 +7,9 @@ impl Solution {
     // only need cnt field, do not need end field in TrieNode
     pub fn sum_prefix_scores(words: Vec<String>) -> Vec<i32> {
         let mut root = TrieNode::new();
-        for s in &words { root.insert(&s); }
+        for s in &words {
+            root.insert(&s);
+        }
         let mut res = Vec::new();
         for s in &words {
             let (mut cur, mut sum) = (&root, 0);
@@ -22,7 +22,6 @@ impl Solution {
         res
     }
 }
-
 
 #[cfg(test)]
 mod tests {

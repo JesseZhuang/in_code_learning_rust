@@ -1,8 +1,6 @@
 /// leet 1
 /// companies: salesforce
-
 use std::collections::HashMap;
-
 
 impl Solution {
     pub fn two_sum_print(nums: Vec<i32>, target: i32) {
@@ -10,7 +8,9 @@ impl Solution {
         for v in nums.iter() {
             let look = target - v;
             if let Some(c) = cnt.get(&look) {
-                for _ in 0..*c { println!("{v} {look}") };
+                for _ in 0..*c {
+                    println!("{v} {look}")
+                }
             }
             *cnt.entry(v).or_insert(0) += 1;
         }

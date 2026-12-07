@@ -54,19 +54,13 @@ mod tests {
     #[test]
     fn test_single_spell_success() {
         // spell=10, potions=[1], success=5 -> 10*1=10>=5 -> [1]
-        assert_eq!(
-            Solution::successful_pairs(vec![10], vec![1], 5),
-            vec![1]
-        );
+        assert_eq!(Solution::successful_pairs(vec![10], vec![1], 5), vec![1]);
     }
 
     #[test]
     fn test_single_spell_fail() {
         // spell=1, potions=[1], success=5 -> 1*1=1<5 -> [0]
-        assert_eq!(
-            Solution::successful_pairs(vec![1], vec![1], 5),
-            vec![0]
-        );
+        assert_eq!(Solution::successful_pairs(vec![1], vec![1], 5), vec![0]);
     }
 
     #[test]

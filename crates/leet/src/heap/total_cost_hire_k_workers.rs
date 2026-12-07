@@ -1,5 +1,4 @@
 /// leet 2462
-
 use std::cmp::Reverse;
 use std::collections::BinaryHeap;
 
@@ -127,13 +126,48 @@ mod tests {
 
     fn cases() -> Vec<Case> {
         vec![
-            Case { costs: vec![17, 12, 10, 2, 7, 2, 11, 20, 8], k: 3, candidates: 4, expected: 11 },
-            Case { costs: vec![1, 2, 4, 1], k: 3, candidates: 3, expected: 4 },
-            Case { costs: vec![5], k: 1, candidates: 1, expected: 5 },
-            Case { costs: vec![3, 3, 3, 3], k: 2, candidates: 2, expected: 6 },
-            Case { costs: vec![10, 1, 10, 1], k: 2, candidates: 3, expected: 2 },
-            Case { costs: vec![2, 1, 3], k: 3, candidates: 1, expected: 6 },
-            Case { costs: vec![5, 4, 3, 2, 1], k: 3, candidates: 10, expected: 6 },
+            Case {
+                costs: vec![17, 12, 10, 2, 7, 2, 11, 20, 8],
+                k: 3,
+                candidates: 4,
+                expected: 11,
+            },
+            Case {
+                costs: vec![1, 2, 4, 1],
+                k: 3,
+                candidates: 3,
+                expected: 4,
+            },
+            Case {
+                costs: vec![5],
+                k: 1,
+                candidates: 1,
+                expected: 5,
+            },
+            Case {
+                costs: vec![3, 3, 3, 3],
+                k: 2,
+                candidates: 2,
+                expected: 6,
+            },
+            Case {
+                costs: vec![10, 1, 10, 1],
+                k: 2,
+                candidates: 3,
+                expected: 2,
+            },
+            Case {
+                costs: vec![2, 1, 3],
+                k: 3,
+                candidates: 1,
+                expected: 6,
+            },
+            Case {
+                costs: vec![5, 4, 3, 2, 1],
+                k: 3,
+                candidates: 10,
+                expected: 6,
+            },
         ]
     }
 

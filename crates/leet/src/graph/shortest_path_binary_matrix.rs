@@ -1,5 +1,5 @@
-use std::collections::BinaryHeap;
 use std::cmp::Reverse;
+use std::collections::BinaryHeap;
 use std::collections::VecDeque;
 
 pub struct Solution;
@@ -16,16 +16,22 @@ impl Solution {
         }
 
         let dirs: [(i32, i32); 8] = [
-            (-1, -1), (-1, 0), (-1, 1),
-            (0, -1),           (0, 1),
-            (1, -1),  (1, 0),  (1, 1),
+            (-1, -1),
+            (-1, 0),
+            (-1, 1),
+            (0, -1),
+            (0, 1),
+            (1, -1),
+            (1, 0),
+            (1, 1),
         ];
 
         let mut queue = VecDeque::new();
         queue.push_back((0usize, 0usize, 1i32)); // (row, col, distance)
         grid[0][0] = 1; // mark visited by setting to non-zero
 
-        while let Some((r, c, dist)) = queue.pop_front() { // BFS guarantees shortest path
+        while let Some((r, c, dist)) = queue.pop_front() {
+            // BFS guarantees shortest path
             for &(dr, dc) in &dirs {
                 let nr = r as i32 + dr;
                 let nc = c as i32 + dc;
@@ -57,15 +63,19 @@ impl Solution {
         }
 
         let dirs: [(i32, i32); 8] = [
-            (-1, -1), (-1, 0), (-1, 1),
-            (0, -1),           (0, 1),
-            (1, -1),  (1, 0),  (1, 1),
+            (-1, -1),
+            (-1, 0),
+            (-1, 1),
+            (0, -1),
+            (0, 1),
+            (1, -1),
+            (1, 0),
+            (1, 1),
         ];
 
         // Chebyshev distance as admissible heuristic for 8-directional movement
-        let heuristic = |r: usize, c: usize| -> i32 {
-            std::cmp::max((n - 1 - r) as i32, (n - 1 - c) as i32)
-        };
+        let heuristic =
+            |r: usize, c: usize| -> i32 { std::cmp::max((n - 1 - r) as i32, (n - 1 - c) as i32) };
 
         // Min-heap: (f = g + h, g, row, col)
         let mut heap = BinaryHeap::new();

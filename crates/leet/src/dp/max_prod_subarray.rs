@@ -6,7 +6,8 @@ impl Solution {
     /// Kadane's variant. O(n) time, O(1) space.
     pub fn max_product(nums: Vec<i32>) -> i32 {
         let (mut max_here, mut min_here, mut res) = (1, 1, i32::MIN);
-        for n in nums { // O(n)
+        for n in nums {
+            // O(n)
             let (p1, p2) = (max_here * n, min_here * n); // compute before update
             max_here = max(n, max(p1, p2));
             min_here = min(n, min(p1, p2));

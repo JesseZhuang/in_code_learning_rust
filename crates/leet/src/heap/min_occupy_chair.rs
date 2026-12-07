@@ -16,12 +16,17 @@ impl Solution {
         let mut chair = n as i32 - 1;
         for t in times.iter() {
             let (arrive, leave) = (t[0], t[1]);
-            while occupy.peek().is_some_and(|&(Reverse(leave), _)| leave <= arrive) {
+            while occupy
+                .peek()
+                .is_some_and(|&(Reverse(leave), _)| leave <= arrive)
+            {
                 let (_, chair) = occupy.pop().unwrap();
                 available.push(Reverse(chair));
             }
             chair = available.pop().unwrap().0; // get value from Reverse(chair)
-            if arrive == ta { return chair; }
+            if arrive == ta {
+                return chair;
+            }
             occupy.push((Reverse(leave), chair));
         }
         chair
@@ -40,13 +45,18 @@ impl Solution2 {
         let mut chair = -1;
         for t in times.iter() {
             let (arrive, leave) = (t[0], t[1]);
-            while occupy.peek().is_some_and(|&(Reverse(leave), _)| leave <= arrive) {
+            while occupy
+                .peek()
+                .is_some_and(|&(Reverse(leave), _)| leave <= arrive)
+            {
                 let (_, chair) = occupy.pop().unwrap();
                 free.insert(chair);
             }
             chair = *free.first().unwrap_or(&chair);
             free.remove(&chair);
-            if arrive == ta { break; }
+            if arrive == ta {
+                break;
+            }
             occupy.push((Reverse(leave), chair));
         }
         chair

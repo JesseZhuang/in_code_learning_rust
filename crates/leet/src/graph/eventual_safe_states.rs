@@ -81,7 +81,13 @@ mod tests {
     fn test_example1_dfs() {
         // Nodes 5,6 are terminal; 2->5, 4->5 are safe; node 0,1,3 form cycle via 0->1->3->0
         let graph = vec![
-            vec![1, 2], vec![2, 3], vec![5], vec![0], vec![5], vec![], vec![],
+            vec![1, 2],
+            vec![2, 3],
+            vec![5],
+            vec![0],
+            vec![5],
+            vec![],
+            vec![],
         ];
         assert_eq!(Solution::eventual_safe_nodes(graph), vec![2, 4, 5, 6]);
     }
@@ -89,7 +95,13 @@ mod tests {
     #[test]
     fn test_example1_bfs() {
         let graph = vec![
-            vec![1, 2], vec![2, 3], vec![5], vec![0], vec![5], vec![], vec![],
+            vec![1, 2],
+            vec![2, 3],
+            vec![5],
+            vec![0],
+            vec![5],
+            vec![],
+            vec![],
         ];
         assert_eq!(Solution::eventual_safe_nodes_bfs(graph), vec![2, 4, 5, 6]);
     }

@@ -2,10 +2,14 @@
 
 impl Solution {
     pub fn is_palindrome(s: String) -> bool {
-        let mut chars = s.chars().filter(|c| c.is_alphanumeric())
+        let mut chars = s
+            .chars()
+            .filter(|c| c.is_alphanumeric())
             .map(|c| c.to_ascii_uppercase());
         while let (Some(l), Some(r)) = (chars.next(), chars.next_back()) {
-            if l != r { return false; }
+            if l != r {
+                return false;
+            }
         }
         true
     }

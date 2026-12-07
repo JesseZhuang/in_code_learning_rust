@@ -109,11 +109,17 @@ mod tests {
     #[test]
     fn example1() {
         assert_eq!(
-            Solution::open_lock(s(&["0201", "0101", "0102", "1212", "2002"]), "0202".to_string()),
+            Solution::open_lock(
+                s(&["0201", "0101", "0102", "1212", "2002"]),
+                "0202".to_string()
+            ),
             6
         );
         assert_eq!(
-            Solution::open_lock_bidirectional(s(&["0201", "0101", "0102", "1212", "2002"]), "0202".to_string()),
+            Solution::open_lock_bidirectional(
+                s(&["0201", "0101", "0102", "1212", "2002"]),
+                "0202".to_string()
+            ),
             6
         );
     }
@@ -121,7 +127,10 @@ mod tests {
     #[test]
     fn example2() {
         assert_eq!(Solution::open_lock(s(&["8888"]), "0009".to_string()), 1);
-        assert_eq!(Solution::open_lock_bidirectional(s(&["8888"]), "0009".to_string()), 1);
+        assert_eq!(
+            Solution::open_lock_bidirectional(s(&["8888"]), "0009".to_string()),
+            1
+        );
     }
 
     #[test]
@@ -130,31 +139,49 @@ mod tests {
         let deadends = s(&[
             "8887", "8889", "8878", "8898", "8788", "8988", "7888", "9888",
         ]);
-        assert_eq!(Solution::open_lock(deadends.clone(), "8888".to_string()), -1);
-        assert_eq!(Solution::open_lock_bidirectional(deadends, "8888".to_string()), -1);
+        assert_eq!(
+            Solution::open_lock(deadends.clone(), "8888".to_string()),
+            -1
+        );
+        assert_eq!(
+            Solution::open_lock_bidirectional(deadends, "8888".to_string()),
+            -1
+        );
     }
 
     #[test]
     fn start_is_deadend() {
         assert_eq!(Solution::open_lock(s(&["0000"]), "8888".to_string()), -1);
-        assert_eq!(Solution::open_lock_bidirectional(s(&["0000"]), "8888".to_string()), -1);
+        assert_eq!(
+            Solution::open_lock_bidirectional(s(&["0000"]), "8888".to_string()),
+            -1
+        );
     }
 
     #[test]
     fn target_is_start() {
         assert_eq!(Solution::open_lock(s(&["1234"]), "0000".to_string()), 0);
-        assert_eq!(Solution::open_lock_bidirectional(s(&["1234"]), "0000".to_string()), 0);
+        assert_eq!(
+            Solution::open_lock_bidirectional(s(&["1234"]), "0000".to_string()),
+            0
+        );
     }
 
     #[test]
     fn single_turn() {
         assert_eq!(Solution::open_lock(vec![], "1000".to_string()), 1);
-        assert_eq!(Solution::open_lock_bidirectional(vec![], "1000".to_string()), 1);
+        assert_eq!(
+            Solution::open_lock_bidirectional(vec![], "1000".to_string()),
+            1
+        );
     }
 
     #[test]
     fn wraparound() {
         assert_eq!(Solution::open_lock(vec![], "9999".to_string()), 4);
-        assert_eq!(Solution::open_lock_bidirectional(vec![], "9999".to_string()), 4);
+        assert_eq!(
+            Solution::open_lock_bidirectional(vec![], "9999".to_string()),
+            4
+        );
     }
 }

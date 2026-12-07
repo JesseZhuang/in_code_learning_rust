@@ -127,7 +127,10 @@ mod tests {
         assert_eq!(Solution::longest_substring2("aaaaa".to_string(), 2), 5);
         assert_eq!(Solution::longest_substring2("abcdef".to_string(), 2), 0);
         assert_eq!(Solution::longest_substring2("aabbcc".to_string(), 2), 6);
-        assert_eq!(Solution::longest_substring2("aaabbbdcccc".to_string(), 2), 6);
+        assert_eq!(
+            Solution::longest_substring2("aaabbbdcccc".to_string(), 2),
+            6
+        );
         assert_eq!(Solution::longest_substring2("abcdefg".to_string(), 1), 7);
         assert_eq!(Solution::longest_substring2("cbcbbaaa".to_string(), 3), 3);
     }

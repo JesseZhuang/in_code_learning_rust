@@ -7,7 +7,8 @@ impl Solution {
         let bytes = s.as_bytes();
         // dp[i][j] = true if s[i..=j] is a palindrome
         let mut dp = vec![vec![false; n]; n];
-        for i in (0..n).rev() { // O(N^2) fill
+        for i in (0..n).rev() {
+            // O(N^2) fill
             for j in i..n {
                 dp[i][j] = bytes[i] == bytes[j] && (j - i < 2 || dp[i + 1][j - 1]);
             }
@@ -29,7 +30,8 @@ impl Solution {
             res.push(path.clone());
             return;
         }
-        for end in start..s.len() { // O(2^N) branches total across recursion tree
+        for end in start..s.len() {
+            // O(2^N) branches total across recursion tree
             if dp[start][end] {
                 path.push(s[start..=end].to_string());
                 Self::backtrack_dp(s, end + 1, dp, path, res);
@@ -56,8 +58,10 @@ impl Solution {
             res.push(path.clone());
             return;
         }
-        for end in start..s.len() { // O(2^N) branches total
-            if Self::is_palindrome(s, start, end) { // O(N) check per candidate
+        for end in start..s.len() {
+            // O(2^N) branches total
+            if Self::is_palindrome(s, start, end) {
+                // O(N) check per candidate
                 path.push(String::from_utf8_lossy(&s[start..=end]).into_owned());
                 Self::backtrack_inline(s, end + 1, path, res);
                 path.pop();

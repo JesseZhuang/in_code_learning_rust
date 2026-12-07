@@ -91,8 +91,16 @@ mod tests {
 
     /// Helper to run a test case against both solutions.
     fn check(nums: Vec<i32>, target: i32, expected: i32) {
-        assert_eq!(Solution::search(nums.clone(), target), expected, "Solution failed");
-        assert_eq!(Solution2::search(nums, target), expected, "Solution2 failed");
+        assert_eq!(
+            Solution::search(nums.clone(), target),
+            expected,
+            "Solution failed"
+        );
+        assert_eq!(
+            Solution2::search(nums, target),
+            expected,
+            "Solution2 failed"
+        );
     }
 
     #[test]

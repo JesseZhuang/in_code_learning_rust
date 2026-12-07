@@ -1,7 +1,6 @@
 /// LeetCode 199: Binary Tree Right Side View
 ///
 /// Given a binary tree, return the values of the nodes visible from the right side (top to bottom).
-
 use std::cell::RefCell;
 use std::collections::VecDeque;
 use std::rc::Rc;
@@ -65,7 +64,11 @@ impl Solution {
 mod tests {
     use super::*;
 
-    fn node(val: i32, left: Option<Rc<RefCell<TreeNode>>>, right: Option<Rc<RefCell<TreeNode>>>) -> Option<Rc<RefCell<TreeNode>>> {
+    fn node(
+        val: i32,
+        left: Option<Rc<RefCell<TreeNode>>>,
+        right: Option<Rc<RefCell<TreeNode>>>,
+    ) -> Option<Rc<RefCell<TreeNode>>> {
         Some(Rc::new(RefCell::new(TreeNode { val, left, right })))
     }
 

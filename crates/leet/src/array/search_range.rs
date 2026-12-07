@@ -61,12 +61,18 @@ mod tests {
 
     #[test]
     fn test_example1() {
-        assert_eq!(vec![3, 4], Solution::search_range(vec![5, 7, 7, 8, 8, 10], 8));
+        assert_eq!(
+            vec![3, 4],
+            Solution::search_range(vec![5, 7, 7, 8, 8, 10], 8)
+        );
     }
 
     #[test]
     fn test_example2() {
-        assert_eq!(vec![-1, -1], Solution::search_range(vec![5, 7, 7, 8, 8, 10], 6));
+        assert_eq!(
+            vec![-1, -1],
+            Solution::search_range(vec![5, 7, 7, 8, 8, 10], 6)
+        );
     }
 
     #[test]

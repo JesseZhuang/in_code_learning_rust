@@ -5,7 +5,7 @@ use std::collections::{BinaryHeap, HashMap, HashSet};
 pub struct Twitter {
     time: i32,
     tweets: HashMap<i32, Vec<(i32, i32)>>, // userId -> [(time, tweetId)]
-    follows: HashMap<i32, HashSet<i32>>,    // followerId -> {followeeIds}
+    follows: HashMap<i32, HashSet<i32>>,   // followerId -> {followeeIds}
 }
 
 impl Twitter {
@@ -19,7 +19,10 @@ impl Twitter {
 
     pub fn post_tweet(&mut self, user_id: i32, tweet_id: i32) {
         self.time += 1;
-        self.tweets.entry(user_id).or_default().push((self.time, tweet_id));
+        self.tweets
+            .entry(user_id)
+            .or_default()
+            .push((self.time, tweet_id));
     }
 
     /// Merge k sorted lists using a max-heap.
@@ -28,11 +31,7 @@ impl Twitter {
         let mut heap: BinaryHeap<(i32, i32, i32, usize)> = BinaryHeap::new();
 
         // Collect followees + self (deduplicated)
-        let mut user_set: HashSet<i32> = self
-            .follows
-            .get(&user_id)
-            .cloned()
-            .unwrap_or_default();
+        let mut user_set: HashSet<i32> = self.follows.get(&user_id).cloned().unwrap_or_default();
         user_set.insert(user_id);
         let users: Vec<i32> = user_set.into_iter().collect();
 
@@ -63,7 +62,10 @@ impl Twitter {
     }
 
     pub fn follow(&mut self, follower_id: i32, followee_id: i32) {
-        self.follows.entry(follower_id).or_default().insert(followee_id);
+        self.follows
+            .entry(follower_id)
+            .or_default()
+            .insert(followee_id);
     }
 
     pub fn unfollow(&mut self, follower_id: i32, followee_id: i32) {

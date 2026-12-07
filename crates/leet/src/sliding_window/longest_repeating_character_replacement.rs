@@ -132,37 +132,61 @@ mod tests {
     // Binary search solution tests
     #[test]
     fn test_binary_search_basic() {
-        assert_eq!(Solution::character_replacement_binary_search("ABAB".to_string(), 2), 4);
-        assert_eq!(Solution::character_replacement_binary_search("AABABBA".to_string(), 1), 4);
+        assert_eq!(
+            Solution::character_replacement_binary_search("ABAB".to_string(), 2),
+            4
+        );
+        assert_eq!(
+            Solution::character_replacement_binary_search("AABABBA".to_string(), 1),
+            4
+        );
     }
 
     #[test]
     fn test_binary_search_single_char() {
-        assert_eq!(Solution::character_replacement_binary_search("A".to_string(), 0), 1);
+        assert_eq!(
+            Solution::character_replacement_binary_search("A".to_string(), 0),
+            1
+        );
     }
 
     #[test]
     fn test_binary_search_all_same() {
-        assert_eq!(Solution::character_replacement_binary_search("AAAA".to_string(), 2), 4);
+        assert_eq!(
+            Solution::character_replacement_binary_search("AAAA".to_string(), 2),
+            4
+        );
     }
 
     #[test]
     fn test_binary_search_no_replacement() {
-        assert_eq!(Solution::character_replacement_binary_search("AABBC".to_string(), 0), 2);
+        assert_eq!(
+            Solution::character_replacement_binary_search("AABBC".to_string(), 0),
+            2
+        );
     }
 
     #[test]
     fn test_binary_search_all_different() {
-        assert_eq!(Solution::character_replacement_binary_search("ABCDE".to_string(), 4), 5);
+        assert_eq!(
+            Solution::character_replacement_binary_search("ABCDE".to_string(), 4),
+            5
+        );
     }
 
     #[test]
     fn test_binary_search_alternating() {
-        assert_eq!(Solution::character_replacement_binary_search("ABABAB".to_string(), 2), 5);
+        assert_eq!(
+            Solution::character_replacement_binary_search("ABABAB".to_string(), 2),
+            5
+        );
     }
 
     #[test]
     fn test_binary_search_trailing_same() {
-        assert_eq!(Solution::character_replacement_binary_search("ABCAA".to_string(), 2), 5);
+        assert_eq!(
+            Solution::character_replacement_binary_search("ABCAA".to_string(), 2),
+            5
+        );
     }
 }

@@ -67,19 +67,28 @@ mod tests {
     #[test]
     fn test_example1() {
         assert_eq!(Solution::num_distinct("rabbbit".into(), "rabbit".into()), 3);
-        assert_eq!(Solution::num_distinct_optimized("rabbbit".into(), "rabbit".into()), 3);
+        assert_eq!(
+            Solution::num_distinct_optimized("rabbbit".into(), "rabbit".into()),
+            3
+        );
     }
 
     #[test]
     fn test_example2() {
         assert_eq!(Solution::num_distinct("babgbag".into(), "bag".into()), 5);
-        assert_eq!(Solution::num_distinct_optimized("babgbag".into(), "bag".into()), 5);
+        assert_eq!(
+            Solution::num_distinct_optimized("babgbag".into(), "bag".into()),
+            5
+        );
     }
 
     #[test]
     fn test_no_match() {
         assert_eq!(Solution::num_distinct("abc".into(), "def".into()), 0);
-        assert_eq!(Solution::num_distinct_optimized("abc".into(), "def".into()), 0);
+        assert_eq!(
+            Solution::num_distinct_optimized("abc".into(), "def".into()),
+            0
+        );
     }
 
     #[test]
@@ -103,25 +112,37 @@ mod tests {
     #[test]
     fn test_equal_strings() {
         assert_eq!(Solution::num_distinct("rabbit".into(), "rabbit".into()), 1);
-        assert_eq!(Solution::num_distinct_optimized("rabbit".into(), "rabbit".into()), 1);
+        assert_eq!(
+            Solution::num_distinct_optimized("rabbit".into(), "rabbit".into()),
+            1
+        );
     }
 
     #[test]
     fn test_single_char_repeated() {
         assert_eq!(Solution::num_distinct("aaa".into(), "a".into()), 3);
-        assert_eq!(Solution::num_distinct_optimized("aaa".into(), "a".into()), 3);
+        assert_eq!(
+            Solution::num_distinct_optimized("aaa".into(), "a".into()),
+            3
+        );
     }
 
     #[test]
     fn test_s_shorter_than_t() {
         assert_eq!(Solution::num_distinct("ab".into(), "abc".into()), 0);
-        assert_eq!(Solution::num_distinct_optimized("ab".into(), "abc".into()), 0);
+        assert_eq!(
+            Solution::num_distinct_optimized("ab".into(), "abc".into()),
+            0
+        );
     }
 
     #[test]
     fn test_combinations() {
         // C(5,3) = 10 ways to choose 3 'a's from 5
         assert_eq!(Solution::num_distinct("aaaaa".into(), "aaa".into()), 10);
-        assert_eq!(Solution::num_distinct_optimized("aaaaa".into(), "aaa".into()), 10);
+        assert_eq!(
+            Solution::num_distinct_optimized("aaaaa".into(), "aaa".into()),
+            10
+        );
     }
 }

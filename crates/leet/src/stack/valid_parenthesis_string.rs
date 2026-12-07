@@ -131,7 +131,9 @@ mod tests {
     #[test]
     fn test_complex_invalid() {
         assert!(!Solution::check_valid_string("((((*))".to_string()));
-        assert!(!Solution::check_valid_string_two_pass("((((*))".to_string()));
+        assert!(!Solution::check_valid_string_two_pass(
+            "((((*))".to_string()
+        ));
     }
 
     #[test]

@@ -48,13 +48,19 @@ mod tests {
     #[test]
     fn example1() {
         assert_eq!(Solution::num_subarrays_with_sum(vec![1, 0, 1, 0, 1], 2), 4);
-        assert_eq!(Solution::num_subarrays_with_sum_sliding(vec![1, 0, 1, 0, 1], 2), 4);
+        assert_eq!(
+            Solution::num_subarrays_with_sum_sliding(vec![1, 0, 1, 0, 1], 2),
+            4
+        );
     }
 
     #[test]
     fn example2() {
         assert_eq!(Solution::num_subarrays_with_sum(vec![0, 0, 0, 0, 0], 0), 15);
-        assert_eq!(Solution::num_subarrays_with_sum_sliding(vec![0, 0, 0, 0, 0], 0), 15);
+        assert_eq!(
+            Solution::num_subarrays_with_sum_sliding(vec![0, 0, 0, 0, 0], 0),
+            15
+        );
     }
 
     #[test]
@@ -72,30 +78,45 @@ mod tests {
     #[test]
     fn all_ones() {
         assert_eq!(Solution::num_subarrays_with_sum(vec![1, 1, 1, 1], 2), 3);
-        assert_eq!(Solution::num_subarrays_with_sum_sliding(vec![1, 1, 1, 1], 2), 3);
+        assert_eq!(
+            Solution::num_subarrays_with_sum_sliding(vec![1, 1, 1, 1], 2),
+            3
+        );
     }
 
     #[test]
     fn goal_zero_with_mixed() {
         assert_eq!(Solution::num_subarrays_with_sum(vec![1, 0, 0, 1], 0), 3);
-        assert_eq!(Solution::num_subarrays_with_sum_sliding(vec![1, 0, 0, 1], 0), 3);
+        assert_eq!(
+            Solution::num_subarrays_with_sum_sliding(vec![1, 0, 0, 1], 0),
+            3
+        );
     }
 
     #[test]
     fn leading_trailing_zeros() {
         assert_eq!(Solution::num_subarrays_with_sum(vec![0, 0, 1, 0, 0], 1), 9);
-        assert_eq!(Solution::num_subarrays_with_sum_sliding(vec![0, 0, 1, 0, 0], 1), 9);
+        assert_eq!(
+            Solution::num_subarrays_with_sum_sliding(vec![0, 0, 1, 0, 0], 1),
+            9
+        );
     }
 
     #[test]
     fn no_valid_subarray() {
         assert_eq!(Solution::num_subarrays_with_sum(vec![0, 0, 0], 1), 0);
-        assert_eq!(Solution::num_subarrays_with_sum_sliding(vec![0, 0, 0], 1), 0);
+        assert_eq!(
+            Solution::num_subarrays_with_sum_sliding(vec![0, 0, 0], 1),
+            0
+        );
     }
 
     #[test]
     fn large_goal() {
         assert_eq!(Solution::num_subarrays_with_sum(vec![1, 0, 1], 5), 0);
-        assert_eq!(Solution::num_subarrays_with_sum_sliding(vec![1, 0, 1], 5), 0);
+        assert_eq!(
+            Solution::num_subarrays_with_sum_sliding(vec![1, 0, 1], 5),
+            0
+        );
     }
 }

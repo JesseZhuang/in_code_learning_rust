@@ -45,10 +45,7 @@ mod tests {
     #[test]
     fn example2() {
         // [1,[4,[6]]] -> 27
-        let nl = vec![
-            Int(1),
-            List(vec![Int(4), List(vec![Int(6)])]),
-        ];
+        let nl = vec![Int(1), List(vec![Int(4), List(vec![Int(6)])])];
         assert_eq!(Solution::depth_sum(&nl), 27);
     }
 

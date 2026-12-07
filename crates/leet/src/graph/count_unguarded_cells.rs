@@ -20,7 +20,10 @@ impl Solution {
         for g in guards {
             for &(dr, dc) in &dirs {
                 let (mut nr, mut nc) = (g[0] + dr, g[1] + dc);
-                while nr >= 0 && nc >= 0 && (nr as usize) < m && (nc as usize) < n
+                while nr >= 0
+                    && nc >= 0
+                    && (nr as usize) < m
+                    && (nc as usize) < n
                     && grid[nr as usize][nc as usize] != GUARD
                     && grid[nr as usize][nc as usize] != WALL
                 {

@@ -12,7 +12,7 @@ type Pointer<T> = Option<Rc<RefCell<Node<T>>>>;
 pub struct Node<T: Default> {
     pub val: T,
     pub prev: Option<Weak<RefCell<Node<T>>>>, // does not own the pointer to prev
-    pub next: Pointer<T>, // owns the pointer to next
+    pub next: Pointer<T>,                     // owns the pointer to next
 }
 
 impl<T> Node<T>
@@ -20,7 +20,11 @@ where
     T: Default,
 {
     pub fn new(val: T) -> Self {
-        Self { val, prev: None, next: None }
+        Self {
+            val,
+            prev: None,
+            next: None,
+        }
     }
 
     pub fn add_last(node: &mut Rc<RefCell<Node<T>>>, val: T) -> Option<Rc<RefCell<Node<T>>>> {
@@ -37,7 +41,9 @@ where
             // Not the tail node, just continue traversing the list:
             if let Some(ref mut next) = node.borrow_mut().next {
                 Self::add_last(next, val)
-            } else { None }
+            } else {
+                None
+            }
         }
     }
 }

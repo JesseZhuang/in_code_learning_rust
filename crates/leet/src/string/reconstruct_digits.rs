@@ -36,15 +36,10 @@ mod tests {
 
     #[test]
     fn test_original_digits() {
-        assert_eq!(
-            Solution::original_digits("owoztneoer".to_string()),
-            "012"
-        );
+        assert_eq!(Solution::original_digits("owoztneoer".to_string()), "012");
         assert_eq!(Solution::original_digits("fviefuro".to_string()), "45");
         assert_eq!(
-            Solution::original_digits(
-                "zeroonetwothreefourfivesixseveneightnine".to_string()
-            ),
+            Solution::original_digits("zeroonetwothreefourfivesixseveneightnine".to_string()),
             "0123456789"
         );
     }

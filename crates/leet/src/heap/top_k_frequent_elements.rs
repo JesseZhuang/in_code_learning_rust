@@ -1,7 +1,7 @@
 // lc 347 - Top K Frequent Elements
 
-use std::collections::{BinaryHeap, HashMap};
 use std::cmp::Reverse;
+use std::collections::{BinaryHeap, HashMap};
 
 pub struct Solution;
 
@@ -11,15 +11,18 @@ impl Solution {
     pub fn top_k_frequent_bucket(nums: Vec<i32>, k: i32) -> Vec<i32> {
         let n = nums.len();
         let mut count: HashMap<i32, usize> = HashMap::new();
-        for &num in &nums { // O(n)
+        for &num in &nums {
+            // O(n)
             *count.entry(num).or_insert(0) += 1;
         }
         let mut buckets: Vec<Vec<i32>> = vec![vec![]; n + 1]; // index = frequency
-        for (&num, &freq) in &count { // O(n) distribute
+        for (&num, &freq) in &count {
+            // O(n) distribute
             buckets[freq].push(num);
         }
         let mut res = Vec::with_capacity(k as usize);
-        for freq in (1..=n).rev() { // O(n) collect from highest freq
+        for freq in (1..=n).rev() {
+            // O(n) collect from highest freq
             for &num in &buckets[freq] {
                 res.push(num);
                 if res.len() == k as usize {
@@ -35,11 +38,13 @@ impl Solution {
     pub fn top_k_frequent(nums: Vec<i32>, k: i32) -> Vec<i32> {
         let k = k as usize;
         let mut count: HashMap<i32, usize> = HashMap::new();
-        for &num in &nums { // O(n)
+        for &num in &nums {
+            // O(n)
             *count.entry(num).or_insert(0) += 1;
         }
         let mut heap: BinaryHeap<Reverse<(usize, i32)>> = BinaryHeap::new(); // min-heap by freq
-        for (&num, &freq) in &count { // O(n log k)
+        for (&num, &freq) in &count {
+            // O(n log k)
             heap.push(Reverse((freq, num)));
             if heap.len() > k {
                 heap.pop(); // evict least frequent

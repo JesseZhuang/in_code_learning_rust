@@ -1,5 +1,4 @@
 /// leet 811
-
 use std::collections::HashMap;
 
 pub struct Solution;

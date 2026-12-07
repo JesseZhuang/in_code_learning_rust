@@ -4,7 +4,8 @@ impl Solution {
     pub fn remove_kdigits(num: String, k: i32) -> String {
         let mut k = k as usize;
         let mut stack: Vec<u8> = Vec::new(); // O(n) space
-        for &b in num.as_bytes() { // O(n)
+        for &b in num.as_bytes() {
+            // O(n)
             while k > 0 && !stack.is_empty() && *stack.last().unwrap() > b {
                 stack.pop(); // amortized O(1)
                 k -= 1;
@@ -14,7 +15,11 @@ impl Solution {
         stack.truncate(stack.len() - k);
         let result = String::from_utf8(stack).unwrap();
         let stripped = result.trim_start_matches('0');
-        if stripped.is_empty() { "0".to_string() } else { stripped.to_string() }
+        if stripped.is_empty() {
+            "0".to_string()
+        } else {
+            stripped.to_string()
+        }
     }
 }
 

@@ -15,7 +15,8 @@ impl Solution {
             parent[x]
         }
 
-        for edge in &edges { // O(e) iterations
+        for edge in &edges {
+            // O(e) iterations
             let (a, b) = (edge[0] as usize, edge[1] as usize);
             let ra = find(&mut parent, a); // O(α(n)) amortized
             let rb = find(&mut parent, b);
@@ -49,17 +50,20 @@ impl Solution {
         let mut visited = vec![false; n]; // O(n) space
         let mut components = 0i32;
 
-        for i in 0..n { // O(n) outer loop
+        for i in 0..n {
+            // O(n) outer loop
             if !visited[i] {
                 components += 1;
                 // iterative DFS to avoid stack overflow
                 let mut stack = vec![i];
-                while let Some(node) = stack.pop() { // each node visited once → O(n) total
+                while let Some(node) = stack.pop() {
+                    // each node visited once → O(n) total
                     if visited[node] {
                         continue;
                     }
                     visited[node] = true;
-                    for &neighbor in &adj[node] { // each edge traversed twice total → O(e)
+                    for &neighbor in &adj[node] {
+                        // each edge traversed twice total → O(e)
                         if !visited[neighbor] {
                             stack.push(neighbor);
                         }

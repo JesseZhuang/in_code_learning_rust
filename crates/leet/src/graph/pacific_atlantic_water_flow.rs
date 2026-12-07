@@ -9,7 +9,9 @@ impl Solution {
     /// Return intersection of cells reachable from both oceans.
     pub fn pacific_atlantic(heights: &Vec<Vec<i32>>) -> Vec<Vec<i32>> {
         let m = heights.len();
-        if m == 0 { return vec![]; }
+        if m == 0 {
+            return vec![];
+        }
         let n = heights[0].len();
 
         let mut pacific = vec![vec![false; n]; m];
@@ -61,7 +63,9 @@ impl Solution {
     /// BFS. O(m*n) time, O(m*n) space.
     pub fn pacific_atlantic_bfs(heights: &Vec<Vec<i32>>) -> Vec<Vec<i32>> {
         let m = heights.len();
-        if m == 0 { return vec![]; }
+        if m == 0 {
+            return vec![];
+        }
         let n = heights[0].len();
 
         let mut pacific = vec![vec![false; n]; m];
@@ -142,8 +146,13 @@ mod tests {
             vec![5, 1, 1, 2, 4],
         ];
         let expected = vec![
-            vec![0, 4], vec![1, 3], vec![1, 4], vec![2, 2],
-            vec![3, 0], vec![3, 1], vec![4, 0],
+            vec![0, 4],
+            vec![1, 3],
+            vec![1, 4],
+            vec![2, 2],
+            vec![3, 0],
+            vec![3, 1],
+            vec![4, 0],
         ];
         assert_eq!(sorted(Solution::pacific_atlantic(&heights)), expected);
         assert_eq!(sorted(Solution::pacific_atlantic_bfs(&heights)), expected);

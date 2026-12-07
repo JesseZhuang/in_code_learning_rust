@@ -82,7 +82,10 @@ mod tests {
     fn test_sliding_window() {
         assert_eq!(Solution::min_sub_array_len(7, vec![2, 3, 1, 2, 4, 3]), 2);
         assert_eq!(Solution::min_sub_array_len(4, vec![1, 4, 4]), 1);
-        assert_eq!(Solution::min_sub_array_len(11, vec![1, 1, 1, 1, 1, 1, 1, 1]), 0);
+        assert_eq!(
+            Solution::min_sub_array_len(11, vec![1, 1, 1, 1, 1, 1, 1, 1]),
+            0
+        );
         assert_eq!(Solution::min_sub_array_len(11, vec![1, 2, 3, 4, 5]), 3);
         assert_eq!(Solution::min_sub_array_len(15, vec![1, 2, 3, 4, 5]), 5);
         assert_eq!(Solution::min_sub_array_len(3, vec![1, 1]), 0);
@@ -92,13 +95,31 @@ mod tests {
 
     #[test]
     fn test_binary_search() {
-        assert_eq!(Solution::min_sub_array_len_binary_search(7, vec![2, 3, 1, 2, 4, 3]), 2);
-        assert_eq!(Solution::min_sub_array_len_binary_search(4, vec![1, 4, 4]), 1);
-        assert_eq!(Solution::min_sub_array_len_binary_search(11, vec![1, 1, 1, 1, 1, 1, 1, 1]), 0);
-        assert_eq!(Solution::min_sub_array_len_binary_search(11, vec![1, 2, 3, 4, 5]), 3);
-        assert_eq!(Solution::min_sub_array_len_binary_search(15, vec![1, 2, 3, 4, 5]), 5);
+        assert_eq!(
+            Solution::min_sub_array_len_binary_search(7, vec![2, 3, 1, 2, 4, 3]),
+            2
+        );
+        assert_eq!(
+            Solution::min_sub_array_len_binary_search(4, vec![1, 4, 4]),
+            1
+        );
+        assert_eq!(
+            Solution::min_sub_array_len_binary_search(11, vec![1, 1, 1, 1, 1, 1, 1, 1]),
+            0
+        );
+        assert_eq!(
+            Solution::min_sub_array_len_binary_search(11, vec![1, 2, 3, 4, 5]),
+            3
+        );
+        assert_eq!(
+            Solution::min_sub_array_len_binary_search(15, vec![1, 2, 3, 4, 5]),
+            5
+        );
         assert_eq!(Solution::min_sub_array_len_binary_search(3, vec![1, 1]), 0);
         assert_eq!(Solution::min_sub_array_len_binary_search(5, vec![5]), 1);
-        assert_eq!(Solution::min_sub_array_len_binary_search(6, vec![10, 2, 3]), 1);
+        assert_eq!(
+            Solution::min_sub_array_len_binary_search(6, vec![10, 2, 3]),
+            1
+        );
     }
 }

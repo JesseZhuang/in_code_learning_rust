@@ -1,5 +1,4 @@
 /// leet 1162
-
 use std::collections::VecDeque;
 
 pub struct Solution;

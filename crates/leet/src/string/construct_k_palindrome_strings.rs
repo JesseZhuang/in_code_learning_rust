@@ -5,8 +5,12 @@ pub struct Solution;
 impl Solution {
     pub fn can_construct(s: String, k: i32) -> bool {
         let n = s.len() as i32;
-        if n < k { return false; }
-        if n == k { return true; }
+        if n < k {
+            return false;
+        }
+        if n == k {
+            return true;
+        }
         let mut cnt = [0i32; 26];
         for c in s.bytes() {
             cnt[(c - b'a') as usize] += 1;

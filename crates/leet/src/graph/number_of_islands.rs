@@ -25,9 +25,13 @@ impl Solution {
         }
         grid[i][j] = '0';
         Self::dfs(grid, i + 1, j, m, n);
-        if i > 0 { Self::dfs(grid, i - 1, j, m, n); }
+        if i > 0 {
+            Self::dfs(grid, i - 1, j, m, n);
+        }
         Self::dfs(grid, i, j + 1, m, n);
-        if j > 0 { Self::dfs(grid, i, j - 1, m, n); }
+        if j > 0 {
+            Self::dfs(grid, i, j - 1, m, n);
+        }
     }
 
     /// BFS. O(m*n) time, O(min(m,n)) space (queue).

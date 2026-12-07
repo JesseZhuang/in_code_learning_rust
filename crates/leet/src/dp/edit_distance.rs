@@ -57,26 +57,41 @@ mod tests {
     #[test]
     fn test_1d() {
         assert_eq!(Solution::min_distance("horse".into(), "ros".into()), 3);
-        assert_eq!(Solution::min_distance("intention".into(), "execution".into()), 5);
+        assert_eq!(
+            Solution::min_distance("intention".into(), "execution".into()),
+            5
+        );
         assert_eq!(Solution::min_distance("".into(), "".into()), 0);
         assert_eq!(Solution::min_distance("".into(), "abc".into()), 3);
         assert_eq!(Solution::min_distance("abc".into(), "".into()), 3);
         assert_eq!(Solution::min_distance("abc".into(), "abc".into()), 0);
         assert_eq!(Solution::min_distance("a".into(), "b".into()), 1);
         assert_eq!(Solution::min_distance("kitten".into(), "sitting".into()), 3);
-        assert_eq!(Solution::min_distance("sunday".into(), "saturday".into()), 3);
+        assert_eq!(
+            Solution::min_distance("sunday".into(), "saturday".into()),
+            3
+        );
     }
 
     #[test]
     fn test_2d() {
         assert_eq!(Solution::min_distance_2d("horse".into(), "ros".into()), 3);
-        assert_eq!(Solution::min_distance_2d("intention".into(), "execution".into()), 5);
+        assert_eq!(
+            Solution::min_distance_2d("intention".into(), "execution".into()),
+            5
+        );
         assert_eq!(Solution::min_distance_2d("".into(), "".into()), 0);
         assert_eq!(Solution::min_distance_2d("".into(), "abc".into()), 3);
         assert_eq!(Solution::min_distance_2d("abc".into(), "".into()), 3);
         assert_eq!(Solution::min_distance_2d("abc".into(), "abc".into()), 0);
         assert_eq!(Solution::min_distance_2d("a".into(), "b".into()), 1);
-        assert_eq!(Solution::min_distance_2d("kitten".into(), "sitting".into()), 3);
-        assert_eq!(Solution::min_distance_2d("sunday".into(), "saturday".into()), 3);
+        assert_eq!(
+            Solution::min_distance_2d("kitten".into(), "sitting".into()),
+            3
+        );
+        assert_eq!(
+            Solution::min_distance_2d("sunday".into(), "saturday".into()),
+            3
+        );
     }
 }

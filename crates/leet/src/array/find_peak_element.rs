@@ -52,21 +52,30 @@ mod tests {
     fn test_single_element() {
         let nums = vec![1];
         assert!(is_peak(&nums, Solution::find_peak_element(nums.clone())));
-        assert!(is_peak(&nums, Solution::find_peak_element_linear(nums.clone())));
+        assert!(is_peak(
+            &nums,
+            Solution::find_peak_element_linear(nums.clone())
+        ));
     }
 
     #[test]
     fn test_two_elements_ascending() {
         let nums = vec![1, 2];
         assert!(is_peak(&nums, Solution::find_peak_element(nums.clone())));
-        assert!(is_peak(&nums, Solution::find_peak_element_linear(nums.clone())));
+        assert!(is_peak(
+            &nums,
+            Solution::find_peak_element_linear(nums.clone())
+        ));
     }
 
     #[test]
     fn test_two_elements_descending() {
         let nums = vec![2, 1];
         assert!(is_peak(&nums, Solution::find_peak_element(nums.clone())));
-        assert!(is_peak(&nums, Solution::find_peak_element_linear(nums.clone())));
+        assert!(is_peak(
+            &nums,
+            Solution::find_peak_element_linear(nums.clone())
+        ));
     }
 
     #[test]
@@ -74,7 +83,10 @@ mod tests {
         // [1,2,3,1] -> peak at index 2
         let nums = vec![1, 2, 3, 1];
         assert!(is_peak(&nums, Solution::find_peak_element(nums.clone())));
-        assert!(is_peak(&nums, Solution::find_peak_element_linear(nums.clone())));
+        assert!(is_peak(
+            &nums,
+            Solution::find_peak_element_linear(nums.clone())
+        ));
     }
 
     #[test]
@@ -82,7 +94,10 @@ mod tests {
         // [1,2,1,3,5,6,4] -> peak at index 1 or 5
         let nums = vec![1, 2, 1, 3, 5, 6, 4];
         assert!(is_peak(&nums, Solution::find_peak_element(nums.clone())));
-        assert!(is_peak(&nums, Solution::find_peak_element_linear(nums.clone())));
+        assert!(is_peak(
+            &nums,
+            Solution::find_peak_element_linear(nums.clone())
+        ));
     }
 
     #[test]
@@ -90,7 +105,10 @@ mod tests {
         // Strictly ascending -> peak must be last element
         let nums = vec![1, 2, 3, 4, 5];
         assert!(is_peak(&nums, Solution::find_peak_element(nums.clone())));
-        assert!(is_peak(&nums, Solution::find_peak_element_linear(nums.clone())));
+        assert!(is_peak(
+            &nums,
+            Solution::find_peak_element_linear(nums.clone())
+        ));
     }
 
     #[test]
@@ -98,7 +116,10 @@ mod tests {
         // Strictly descending -> peak must be first element
         let nums = vec![5, 4, 3, 2, 1];
         assert!(is_peak(&nums, Solution::find_peak_element(nums.clone())));
-        assert!(is_peak(&nums, Solution::find_peak_element_linear(nums.clone())));
+        assert!(is_peak(
+            &nums,
+            Solution::find_peak_element_linear(nums.clone())
+        ));
     }
 
     #[test]
@@ -106,6 +127,9 @@ mod tests {
         // [1,3,1,4,1] -> peaks at index 1 and 3
         let nums = vec![1, 3, 1, 4, 1];
         assert!(is_peak(&nums, Solution::find_peak_element(nums.clone())));
-        assert!(is_peak(&nums, Solution::find_peak_element_linear(nums.clone())));
+        assert!(is_peak(
+            &nums,
+            Solution::find_peak_element_linear(nums.clone())
+        ));
     }
 }

@@ -9,12 +9,11 @@ impl Solution {
         for e in relations {
             adj[e[0] as usize].push(e[1] as usize);
         }
-        let env = Env {
-            adj,
-            time,
-        };
+        let env = Env { adj, time };
         fn dfs(env: &Env, v: usize, cache: &mut Vec<i32>) {
-            if cache[v] != -1 { return; }
+            if cache[v] != -1 {
+                return;
+            }
             cache[v] = 0;
             for w in &env.adj[v] {
                 dfs(env, *w, cache);
@@ -22,7 +21,9 @@ impl Solution {
             }
             cache[v] += env.time[v - 1];
         }
-        for v in 1..=n { dfs(&env, v, &mut cache); }
+        for v in 1..=n {
+            dfs(&env, v, &mut cache);
+        }
         *cache.iter().max().unwrap()
     }
 }

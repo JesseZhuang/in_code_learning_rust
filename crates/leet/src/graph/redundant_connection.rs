@@ -49,8 +49,11 @@ impl Solution {
         let mut cycle_start: Option<usize> = None;
 
         fn dfs(
-            u: usize, adj: &[Vec<usize>], visited: &mut [bool],
-            parent: &mut [usize], cycle_start: &mut Option<usize>,
+            u: usize,
+            adj: &[Vec<usize>],
+            visited: &mut [bool],
+            parent: &mut [usize],
+            cycle_start: &mut Option<usize>,
         ) {
             visited[u] = true;
             for &v in &adj[u] {

@@ -60,21 +60,11 @@ mod tests {
 
     #[test]
     fn example1() {
-        let mut board = vec![
-            vec![0, 1, 0],
-            vec![0, 0, 1],
-            vec![1, 1, 1],
-            vec![0, 0, 0],
-        ];
+        let mut board = vec![vec![0, 1, 0], vec![0, 0, 1], vec![1, 1, 1], vec![0, 0, 0]];
         Solution::game_of_life(&mut board);
         assert_eq!(
             board,
-            vec![
-                vec![0, 0, 0],
-                vec![1, 0, 1],
-                vec![0, 1, 1],
-                vec![0, 1, 0],
-            ]
+            vec![vec![0, 0, 0], vec![1, 0, 1], vec![0, 1, 1], vec![0, 1, 0],]
         );
     }
 

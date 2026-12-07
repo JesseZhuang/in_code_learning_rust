@@ -6,8 +6,8 @@ use std::collections::{BTreeMap, BinaryHeap};
 /// - min_heap (right half): stores the larger half of numbers
 /// Invariant: max_heap.len() == min_heap.len() or max_heap.len() == min_heap.len() + 1
 pub struct MedianFinder {
-    max_heap: BinaryHeap<i32>,           // left half (max-heap)
-    min_heap: BinaryHeap<Reverse<i32>>,  // right half (min-heap)
+    max_heap: BinaryHeap<i32>,          // left half (max-heap)
+    min_heap: BinaryHeap<Reverse<i32>>, // right half (min-heap)
 }
 
 impl MedianFinder {
@@ -59,7 +59,7 @@ impl MedianFinderBTree {
 
     pub fn find_median(&self) -> f64 {
         let mid1 = (self.len - 1) / 2; // 0-indexed position of first middle
-        let mid2 = self.len / 2;        // 0-indexed position of second middle
+        let mid2 = self.len / 2; // 0-indexed position of second middle
 
         let mut count = 0;
         let mut v1 = 0;

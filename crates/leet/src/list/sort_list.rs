@@ -131,8 +131,8 @@ impl Solution {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use super::super::list_node::from_vec;
+    use super::*;
 
     fn to_vec(head: &Option<Box<ListNode>>) -> Vec<i32> {
         let mut out = Vec::new();

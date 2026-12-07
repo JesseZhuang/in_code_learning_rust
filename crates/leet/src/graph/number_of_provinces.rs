@@ -9,18 +9,21 @@ impl Solution {
         let mut provinces = 0;
         let mut stack = Vec::new(); // O(n) space worst case
 
-        for i in 0..n { // O(n) outer loop
+        for i in 0..n {
+            // O(n) outer loop
             if visited[i] {
                 continue;
             }
             provinces += 1;
             stack.push(i);
-            while let Some(city) = stack.pop() { // DFS traversal
+            while let Some(city) = stack.pop() {
+                // DFS traversal
                 if visited[city] {
                     continue;
                 }
                 visited[city] = true;
-                for j in 0..n { // O(n) neighbor scan
+                for j in 0..n {
+                    // O(n) neighbor scan
                     if is_connected[city][j] == 1 && !visited[j] {
                         stack.push(j);
                     }
@@ -38,7 +41,8 @@ impl Solution {
         let mut rank = vec![0u32; n]; // O(n) space
         let mut provinces = n as i32;
 
-        for i in 0..n { // O(n^2) iteration over upper triangle
+        for i in 0..n {
+            // O(n^2) iteration over upper triangle
             for j in (i + 1)..n {
                 if is_connected[i][j] == 1 {
                     if Self::union(&mut parent, &mut rank, i, j) {
@@ -65,7 +69,8 @@ impl Solution {
         if rx == ry {
             return false; // already in same component
         }
-        match rank[rx].cmp(&rank[ry]) { // union by rank
+        match rank[rx].cmp(&rank[ry]) {
+            // union by rank
             std::cmp::Ordering::Less => parent[rx] = ry,
             std::cmp::Ordering::Greater => parent[ry] = rx,
             std::cmp::Ordering::Equal => {
@@ -113,12 +118,7 @@ mod tests {
     fn chain() {
         // 0-1-2-3 connected in a chain
         run(
-            &[
-                &[1, 1, 0, 0],
-                &[1, 1, 1, 0],
-                &[0, 1, 1, 1],
-                &[0, 0, 1, 1],
-            ],
+            &[&[1, 1, 0, 0], &[1, 1, 1, 0], &[0, 1, 1, 1], &[0, 0, 1, 1]],
             1,
         );
     }
@@ -127,12 +127,7 @@ mod tests {
     fn two_pairs() {
         // (0,1) and (2,3) are two separate pairs
         run(
-            &[
-                &[1, 1, 0, 0],
-                &[1, 1, 0, 0],
-                &[0, 0, 1, 1],
-                &[0, 0, 1, 1],
-            ],
+            &[&[1, 1, 0, 0], &[1, 1, 0, 0], &[0, 0, 1, 1], &[0, 0, 1, 1]],
             2,
         );
     }

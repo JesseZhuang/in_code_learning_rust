@@ -9,9 +9,13 @@ impl Solution {
     pub fn dp1(nums: Vec<i32>) -> bool {
         let mut reach = 0;
         for (i, num) in nums.iter().enumerate() {
-            if reach < i { return false; }
+            if reach < i {
+                return false;
+            }
             reach = max(i + *num as usize, reach);
-            if reach >= nums.len() - 1 { return true; }
+            if reach >= nums.len() - 1 {
+                return true;
+            }
         }
         true
     }
@@ -20,7 +24,9 @@ impl Solution {
     pub fn dp2(nums: Vec<i32>) -> bool {
         let mut smallest = nums.len() - 1; // smallest index can be reached
         for i in (0..nums.len() - 1).rev() {
-            if i + nums[i] as usize >= smallest { smallest = i; }
+            if i + nums[i] as usize >= smallest {
+                smallest = i;
+            }
         }
         smallest <= 0
     }
@@ -32,11 +38,17 @@ impl Solution {
     }
 
     fn dfs(i: usize, visited: &mut Vec<bool>, nums: &Vec<i32>) -> bool {
-        if i >= nums.len() - 1 { return true; }
-        if visited[i] { return false; }
+        if i >= nums.len() - 1 {
+            return true;
+        }
+        if visited[i] {
+            return false;
+        }
         visited[i] = true;
         for j in 1..=nums[i] {
-            if Self::dfs(j as usize + i, visited, nums) { return true; };
+            if Self::dfs(j as usize + i, visited, nums) {
+                return true;
+            };
         }
         false
     }
@@ -47,13 +59,19 @@ mod tests {
     use crate::sliding_window::jump_game::Solution;
 
     #[test]
-    fn test_can_jump() { assert!(Solution::dp2(vec![2, 3, 1, 1, 4])); }
+    fn test_can_jump() {
+        assert!(Solution::dp2(vec![2, 3, 1, 1, 4]));
+    }
 
     #[test]
-    fn test_cannot_jump() { assert_eq!(false, Solution::can_jump_dfs(vec![3, 2, 1, 0, 4])); }
+    fn test_cannot_jump() {
+        assert_eq!(false, Solution::can_jump_dfs(vec![3, 2, 1, 0, 4]));
+    }
 
     #[test] // visited[1] out of bound
-    fn test_can_jump1() { assert!(Solution::can_jump_dfs(vec![1, 2])); }
+    fn test_can_jump1() {
+        assert!(Solution::can_jump_dfs(vec![1, 2]));
+    }
 
     #[test]
     fn test_single_zero() {

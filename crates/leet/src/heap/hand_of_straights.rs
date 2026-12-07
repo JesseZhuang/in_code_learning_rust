@@ -21,7 +21,9 @@ impl Solution {
                 let key = start + i;
                 match counts.get_mut(&key) {
                     Some(cnt) if *cnt > 1 => *cnt -= 1,
-                    Some(cnt) if *cnt == 1 => { counts.remove(&key); }
+                    Some(cnt) if *cnt == 1 => {
+                        counts.remove(&key);
+                    }
                     _ => return false,
                 }
             }
@@ -66,43 +68,49 @@ mod tests {
 
     #[test]
     fn example1() {
-        assert!(Solution::is_n_straight_hand(vec![1,2,3,6,2,3,4,7,8], 3));
-        assert!(Solution::is_n_straight_hand_heap(vec![1,2,3,6,2,3,4,7,8], 3));
+        assert!(Solution::is_n_straight_hand(
+            vec![1, 2, 3, 6, 2, 3, 4, 7, 8],
+            3
+        ));
+        assert!(Solution::is_n_straight_hand_heap(
+            vec![1, 2, 3, 6, 2, 3, 4, 7, 8],
+            3
+        ));
     }
 
     #[test]
     fn example2() {
-        assert!(!Solution::is_n_straight_hand(vec![1,2,3,4,5], 4));
-        assert!(!Solution::is_n_straight_hand_heap(vec![1,2,3,4,5], 4));
+        assert!(!Solution::is_n_straight_hand(vec![1, 2, 3, 4, 5], 4));
+        assert!(!Solution::is_n_straight_hand_heap(vec![1, 2, 3, 4, 5], 4));
     }
 
     #[test]
     fn single_group() {
-        assert!(Solution::is_n_straight_hand(vec![1,2,3], 3));
-        assert!(Solution::is_n_straight_hand_heap(vec![1,2,3], 3));
+        assert!(Solution::is_n_straight_hand(vec![1, 2, 3], 3));
+        assert!(Solution::is_n_straight_hand_heap(vec![1, 2, 3], 3));
     }
 
     #[test]
     fn single_card_groups() {
-        assert!(Solution::is_n_straight_hand(vec![5,3,1,2], 1));
-        assert!(Solution::is_n_straight_hand_heap(vec![5,3,1,2], 1));
+        assert!(Solution::is_n_straight_hand(vec![5, 3, 1, 2], 1));
+        assert!(Solution::is_n_straight_hand_heap(vec![5, 3, 1, 2], 1));
     }
 
     #[test]
     fn duplicates() {
-        assert!(Solution::is_n_straight_hand(vec![1,1,2,2,3,3], 3));
-        assert!(Solution::is_n_straight_hand_heap(vec![1,1,2,2,3,3], 3));
+        assert!(Solution::is_n_straight_hand(vec![1, 1, 2, 2, 3, 3], 3));
+        assert!(Solution::is_n_straight_hand_heap(vec![1, 1, 2, 2, 3, 3], 3));
     }
 
     #[test]
     fn gap() {
-        assert!(!Solution::is_n_straight_hand(vec![1,3,5,7], 2));
-        assert!(!Solution::is_n_straight_hand_heap(vec![1,3,5,7], 2));
+        assert!(!Solution::is_n_straight_hand(vec![1, 3, 5, 7], 2));
+        assert!(!Solution::is_n_straight_hand_heap(vec![1, 3, 5, 7], 2));
     }
 
     #[test]
     fn indivisible_length() {
-        assert!(!Solution::is_n_straight_hand(vec![1,2,3,4], 3));
-        assert!(!Solution::is_n_straight_hand_heap(vec![1,2,3,4], 3));
+        assert!(!Solution::is_n_straight_hand(vec![1, 2, 3, 4], 3));
+        assert!(!Solution::is_n_straight_hand_heap(vec![1, 2, 3, 4], 3));
     }
 }

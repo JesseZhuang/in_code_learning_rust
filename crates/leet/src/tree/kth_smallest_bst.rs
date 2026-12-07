@@ -31,28 +31,27 @@ impl Solution {
 mod tests {
     use super::*;
 
-    fn node(val: i32, left: Option<Rc<RefCell<TreeNode>>>, right: Option<Rc<RefCell<TreeNode>>>) -> Option<Rc<RefCell<TreeNode>>> {
+    fn node(
+        val: i32,
+        left: Option<Rc<RefCell<TreeNode>>>,
+        right: Option<Rc<RefCell<TreeNode>>>,
+    ) -> Option<Rc<RefCell<TreeNode>>> {
         Some(Rc::new(RefCell::new(TreeNode { val, left, right })))
     }
 
     #[test]
     fn test_example1() {
         // [3,1,4,null,2] k=1 -> 1
-        let tree = node(3,
-            node(1, None, node(2, None, None)),
-            node(4, None, None),
-        );
+        let tree = node(3, node(1, None, node(2, None, None)), node(4, None, None));
         assert_eq!(Solution::kth_smallest(tree, 1), 1);
     }
 
     #[test]
     fn test_example2() {
         // [5,3,6,2,4,null,null,1] k=3 -> 3
-        let tree = node(5,
-            node(3,
-                node(2, node(1, None, None), None),
-                node(4, None, None),
-            ),
+        let tree = node(
+            5,
+            node(3, node(2, node(1, None, None), None), node(4, None, None)),
             node(6, None, None),
         );
         assert_eq!(Solution::kth_smallest(tree, 3), 3);

@@ -10,12 +10,16 @@ impl Solution {
         let (n, m) = (wc.len(), ac.len());
         while i < n && j < m {
             if ac[j].is_numeric() {
-                if ac[j] == '0' && x == 0 { return false; }
+                if ac[j] == '0' && x == 0 {
+                    return false;
+                }
                 x = x * 10 + ac[j].to_digit(10).unwrap() as usize;
             } else {
                 i += x;
                 x = 0;
-                if i >= n || wc[i] != ac[j] { return false; }
+                if i >= n || wc[i] != ac[j] {
+                    return false;
+                }
                 i += 1;
             }
             j += 1;

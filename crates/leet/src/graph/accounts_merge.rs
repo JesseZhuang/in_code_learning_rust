@@ -17,7 +17,9 @@ impl Solution {
             for &e in &emails {
                 parent.entry(e.to_string()).or_insert_with(|| e.to_string());
                 rank.entry(e.to_string()).or_insert(0);
-                email_to_name.entry(e.to_string()).or_insert_with(|| name.clone());
+                email_to_name
+                    .entry(e.to_string())
+                    .or_insert_with(|| name.clone());
                 Self::union(&mut parent, &mut rank, emails[0], e);
             }
         }
@@ -53,7 +55,12 @@ impl Solution {
         }
     }
 
-    fn union(parent: &mut HashMap<String, String>, rank: &mut HashMap<String, i32>, a: &str, b: &str) {
+    fn union(
+        parent: &mut HashMap<String, String>,
+        rank: &mut HashMap<String, i32>,
+        a: &str,
+        b: &str,
+    ) {
         let mut ra = Self::find(parent, a);
         let mut rb = Self::find(parent, b);
         if ra == rb {
@@ -80,9 +87,17 @@ impl Solution2 {
             let name = &acct[0];
             let first = &acct[1];
             for email in &acct[1..] {
-                email_to_name.entry(email.clone()).or_insert_with(|| name.clone());
-                graph.entry(first.clone()).or_default().insert(email.clone());
-                graph.entry(email.clone()).or_default().insert(first.clone());
+                email_to_name
+                    .entry(email.clone())
+                    .or_insert_with(|| name.clone());
+                graph
+                    .entry(first.clone())
+                    .or_default()
+                    .insert(email.clone());
+                graph
+                    .entry(email.clone())
+                    .or_default()
+                    .insert(first.clone());
             }
         }
 

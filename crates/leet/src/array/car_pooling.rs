@@ -6,13 +6,15 @@ impl Solution {
     /// Time O(n + 1001), Space O(1001)
     pub fn car_pooling(trips: Vec<Vec<i32>>, capacity: i32) -> bool {
         let mut diff = vec![0i32; 1001];
-        for trip in &trips { // O(n)
+        for trip in &trips {
+            // O(n)
             let (num, from, to) = (trip[0], trip[1] as usize, trip[2] as usize);
             diff[from] += num;
             diff[to] -= num;
         }
         let mut current = 0;
-        for d in &diff { // O(1001)
+        for d in &diff {
+            // O(1001)
             current += d;
             if current > capacity {
                 return false;
@@ -25,13 +27,15 @@ impl Solution {
     /// Time O(n log n), Space O(n)
     pub fn car_pooling_events(trips: Vec<Vec<i32>>, capacity: i32) -> bool {
         let mut events: Vec<(i32, i32)> = Vec::with_capacity(trips.len() * 2);
-        for trip in &trips { // O(n)
+        for trip in &trips {
+            // O(n)
             events.push((trip[1], trip[0]));
             events.push((trip[2], -trip[0]));
         }
         events.sort(); // O(n log n)
         let mut current = 0;
-        for (_, delta) in &events { // O(n)
+        for (_, delta) in &events {
+            // O(n)
             current += delta;
             if current > capacity {
                 return false;

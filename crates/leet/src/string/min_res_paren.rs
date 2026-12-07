@@ -8,11 +8,19 @@ impl Solution {
         let (l, r) = (sp[0], sp[1]);
         let (mut res, mut left, mut right) = (i32::MAX, 0, 1);
         for i in 0..l.len() {
-            let a = if i == 0 { 1 } else { i32::from_str(&l[0..i]).unwrap() };
+            let a = if i == 0 {
+                1
+            } else {
+                i32::from_str(&l[0..i]).unwrap()
+            };
             let b = i32::from_str(&l[i..]).unwrap();
             for j in 1..r.len() + 1 {
                 let c = i32::from_str(&r[0..j]).unwrap();
-                let d = if j == r.len() { 1 } else { i32::from_str(&r[j..]).unwrap() };
+                let d = if j == r.len() {
+                    1
+                } else {
+                    i32::from_str(&r[j..]).unwrap()
+                };
                 let p = a * (b + c) * d;
                 if p < res {
                     (res, left, right) = (p, i, j);

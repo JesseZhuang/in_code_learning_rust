@@ -34,7 +34,11 @@ impl Solution {
             }
         }
 
-        if order.len() == n { order } else { vec![] }
+        if order.len() == n {
+            order
+        } else {
+            vec![]
+        }
     }
 
     /// DFS reverse post-order with cycle detection.
@@ -108,8 +112,16 @@ mod tests {
         let result_dfs = Solution::find_order_dfs(n, edges.clone());
 
         if has_order {
-            assert!(is_valid_order(&result_bfs, n, &edges), "BFS: {:?}", result_bfs);
-            assert!(is_valid_order(&result_dfs, n, &edges), "DFS: {:?}", result_dfs);
+            assert!(
+                is_valid_order(&result_bfs, n, &edges),
+                "BFS: {:?}",
+                result_bfs
+            );
+            assert!(
+                is_valid_order(&result_dfs, n, &edges),
+                "DFS: {:?}",
+                result_dfs
+            );
         } else {
             assert!(result_bfs.is_empty());
             assert!(result_dfs.is_empty());

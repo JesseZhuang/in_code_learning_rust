@@ -55,10 +55,7 @@ impl Solution {
     /// Recursive approach. Time O(n), Space O(n/k) recursion stack.
     ///
     /// Counts k nodes; if available, reverses them and recurses on the remainder.
-    pub fn reverse_k_group_recursive(
-        head: Option<Box<ListNode>>,
-        k: i32,
-    ) -> Option<Box<ListNode>> {
+    pub fn reverse_k_group_recursive(head: Option<Box<ListNode>>, k: i32) -> Option<Box<ListNode>> {
         if k <= 1 {
             return head;
         }

@@ -22,7 +22,14 @@ impl Solution {
         ans
     }
 
-    fn dfs(matrix: &[Vec<i32>], memo: &mut [Vec<i32>], i: usize, j: usize, m: usize, n: usize) -> i32 {
+    fn dfs(
+        matrix: &[Vec<i32>],
+        memo: &mut [Vec<i32>],
+        i: usize,
+        j: usize,
+        m: usize,
+        n: usize,
+    ) -> i32 {
         if memo[i][j] != 0 {
             return memo[i][j]; // O(1) cached lookup
         }

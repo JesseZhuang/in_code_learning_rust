@@ -29,12 +29,18 @@ mod tests {
 
     #[test]
     fn example1() {
-        assert_eq!(Solution::find_length_of_shortest_subarray(&[1, 2, 3, 10, 4, 2, 3, 5]), 3);
+        assert_eq!(
+            Solution::find_length_of_shortest_subarray(&[1, 2, 3, 10, 4, 2, 3, 5]),
+            3
+        );
     }
 
     #[test]
     fn example2() {
-        assert_eq!(Solution::find_length_of_shortest_subarray(&[5, 4, 3, 2, 1]), 4);
+        assert_eq!(
+            Solution::find_length_of_shortest_subarray(&[5, 4, 3, 2, 1]),
+            4
+        );
     }
 
     #[test]
@@ -49,6 +55,9 @@ mod tests {
 
     #[test]
     fn decreasing_halves() {
-        assert_eq!(Solution::find_length_of_shortest_subarray(&[2, 2, 2, 1, 1, 1]), 3);
+        assert_eq!(
+            Solution::find_length_of_shortest_subarray(&[2, 2, 2, 1, 1, 1]),
+            3
+        );
     }
 }

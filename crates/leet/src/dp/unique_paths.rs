@@ -3,11 +3,17 @@ pub struct Solution;
 impl Solution {
     /// O(mn) time, O(min(m,n)) space. Rolling 1D DP.
     pub fn unique_paths_dp(m: i32, n: i32) -> i32 {
-        let (m, n) = if m > n { (n as usize, m as usize) } else { (m as usize, n as usize) };
+        let (m, n) = if m > n {
+            (n as usize, m as usize)
+        } else {
+            (m as usize, n as usize)
+        };
         let mut dp = vec![0i32; m + 1];
         dp[1] = 1;
-        for _ in 0..n { // O(n)
-            for j in 1..=m { // O(m)
+        for _ in 0..n {
+            // O(n)
+            for j in 1..=m {
+                // O(m)
                 dp[j] += dp[j - 1];
             }
         }
@@ -16,10 +22,15 @@ impl Solution {
 
     /// O(min(m,n)) time, O(1) space. Combinatorics: C(m+n-2, m-1).
     pub fn unique_paths_comb(m: i32, n: i32) -> i32 {
-        let (m, n) = if m > n { (n as i64, m as i64) } else { (m as i64, n as i64) };
+        let (m, n) = if m > n {
+            (n as i64, m as i64)
+        } else {
+            (m as i64, n as i64)
+        };
         let mut res: i64 = 1;
         let mut j: i64 = 1;
-        for i in (n..=(m + n - 2)).rev() { // O(min(m,n))
+        for i in (n..=(m + n - 2)).rev() {
+            // O(min(m,n))
             res = res * i / j;
             j += 1;
         }

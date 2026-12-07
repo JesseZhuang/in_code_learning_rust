@@ -12,8 +12,12 @@ impl Solution {
         for a in arr.iter() {
             let rem = (a % k + k) % k;
             if rem == 0 {
-                if rem_cnt.get(&rem).expect("not possible") % 2 == 1 { return false; }
-            } else if rem_cnt.get(&rem) != rem_cnt.get(&(k - rem)) { return false }
+                if rem_cnt.get(&rem).expect("not possible") % 2 == 1 {
+                    return false;
+                }
+            } else if rem_cnt.get(&rem) != rem_cnt.get(&(k - rem)) {
+                return false;
+            }
         }
         true
     }

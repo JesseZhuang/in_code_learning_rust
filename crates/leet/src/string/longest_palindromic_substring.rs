@@ -98,7 +98,10 @@ mod tests {
         assert_eq!(Solution::longest_palindrome("cbbd".to_string()), "bb");
         assert_eq!(Solution::longest_palindrome("a".to_string()), "a");
         assert_eq!(Solution::longest_palindrome("aa".to_string()), "aa");
-        assert_eq!(Solution::longest_palindrome("racecar".to_string()), "racecar");
+        assert_eq!(
+            Solution::longest_palindrome("racecar".to_string()),
+            "racecar"
+        );
         assert_eq!(Solution::longest_palindrome("xabcbay".to_string()), "abcba");
     }
 
@@ -106,10 +109,22 @@ mod tests {
     fn test_manacher() {
         let res = Solution::longest_palindrome_manacher("babad".to_string());
         assert!(res == "bab" || res == "aba");
-        assert_eq!(Solution::longest_palindrome_manacher("cbbd".to_string()), "bb");
+        assert_eq!(
+            Solution::longest_palindrome_manacher("cbbd".to_string()),
+            "bb"
+        );
         assert_eq!(Solution::longest_palindrome_manacher("a".to_string()), "a");
-        assert_eq!(Solution::longest_palindrome_manacher("aa".to_string()), "aa");
-        assert_eq!(Solution::longest_palindrome_manacher("racecar".to_string()), "racecar");
-        assert_eq!(Solution::longest_palindrome_manacher("xabcbay".to_string()), "abcba");
+        assert_eq!(
+            Solution::longest_palindrome_manacher("aa".to_string()),
+            "aa"
+        );
+        assert_eq!(
+            Solution::longest_palindrome_manacher("racecar".to_string()),
+            "racecar"
+        );
+        assert_eq!(
+            Solution::longest_palindrome_manacher("xabcbay".to_string()),
+            "abcba"
+        );
     }
 }

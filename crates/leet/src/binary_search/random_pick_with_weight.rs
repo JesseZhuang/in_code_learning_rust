@@ -2,7 +2,6 @@
 ///
 /// Given an array `w` where `w[i]` is the weight of index `i`, implement
 /// `pick_index()` which randomly picks an index in proportion to its weight.
-
 use rand::Rng;
 
 pub struct Solution;

@@ -108,7 +108,10 @@ mod tests {
 
     fn verify(input: &[Vec<i32>], expected: Vec<i32>) {
         assert_eq!(to_vec(Solution::merge_k_lists_heap(build(input))), expected);
-        assert_eq!(to_vec(Solution::merge_k_lists_divide(build(input))), expected);
+        assert_eq!(
+            to_vec(Solution::merge_k_lists_divide(build(input))),
+            expected
+        );
     }
 
     #[test]

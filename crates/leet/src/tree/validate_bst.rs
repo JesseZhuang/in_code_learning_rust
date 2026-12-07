@@ -60,7 +60,11 @@ impl Solution {
 mod tests {
     use super::*;
 
-    fn node(val: i32, left: Option<Rc<RefCell<TreeNode>>>, right: Option<Rc<RefCell<TreeNode>>>) -> Option<Rc<RefCell<TreeNode>>> {
+    fn node(
+        val: i32,
+        left: Option<Rc<RefCell<TreeNode>>>,
+        right: Option<Rc<RefCell<TreeNode>>>,
+    ) -> Option<Rc<RefCell<TreeNode>>> {
         Some(Rc::new(RefCell::new(TreeNode { val, left, right })))
     }
 
@@ -75,7 +79,8 @@ mod tests {
     #[test]
     fn test_invalid_bst() {
         // [5,1,4,null,null,3,6] -> false
-        let tree = node(5,
+        let tree = node(
+            5,
             node(1, None, None),
             node(4, node(3, None, None), node(6, None, None)),
         );

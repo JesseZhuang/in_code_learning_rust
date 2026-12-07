@@ -23,7 +23,11 @@ impl Solution {
         let mut res = String::new();
         let mut i = 0;
         while i < reversed.len() {
-            let take = if matches!(reversed[i], '3'..='9') { 2 } else { 3 };
+            let take = if matches!(reversed[i], '3'..='9') {
+                2
+            } else {
+                3
+            };
             let chunk: String = reversed[i..i + take].iter().collect();
             let code: u32 = chunk.parse().unwrap();
             res.push(char::from_u32(code).unwrap());
@@ -39,9 +43,12 @@ mod tests {
 
     const CASES: &[(&str, &str)] = &[
         ("hello world", "00180141111191123111801801101401"),
-        ("HackerRank",  "7010117928411101701997927"),
-        ("Go VMWare",   "101411797877682311117"),
-        ("Truth Always Wins ", "23511011501782351112179911801562340161171141148"),
+        ("HackerRank", "7010117928411101701997927"),
+        ("Go VMWare", "101411797877682311117"),
+        (
+            "Truth Always Wins ",
+            "23511011501782351112179911801562340161171141148",
+        ),
     ];
 
     #[test]

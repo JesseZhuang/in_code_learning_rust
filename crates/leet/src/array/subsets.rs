@@ -50,7 +50,13 @@ mod tests {
 
     /// Helper: convert Vec<Vec<i32>> to a set of sorted vecs for comparison.
     fn to_set(subsets: Vec<Vec<i32>>) -> HashSet<Vec<i32>> {
-        subsets.into_iter().map(|mut v| { v.sort(); v }).collect()
+        subsets
+            .into_iter()
+            .map(|mut v| {
+                v.sort();
+                v
+            })
+            .collect()
     }
 
     #[test]

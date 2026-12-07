@@ -41,7 +41,10 @@ mod tests {
     #[test]
     fn example_2_2_1_1_1_2_2() {
         assert_eq!(Solution::majority_element(vec![2, 2, 1, 1, 1, 2, 2]), 2);
-        assert_eq!(Solution::majority_element_sort(&mut vec![2, 2, 1, 1, 1, 2, 2]), 2);
+        assert_eq!(
+            Solution::majority_element_sort(&mut vec![2, 2, 1, 1, 1, 2, 2]),
+            2
+        );
     }
 
     #[test]
@@ -59,6 +62,9 @@ mod tests {
     #[test]
     fn majority_at_end() {
         assert_eq!(Solution::majority_element(vec![1, 2, 3, 3, 3, 3, 3]), 3);
-        assert_eq!(Solution::majority_element_sort(&mut vec![1, 2, 3, 3, 3, 3, 3]), 3);
+        assert_eq!(
+            Solution::majority_element_sort(&mut vec![1, 2, 3, 3, 3, 3, 3]),
+            3
+        );
     }
 }

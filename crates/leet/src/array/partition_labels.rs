@@ -45,7 +45,11 @@ impl Solution2 {
             intervals[idx].1 = i as i32;
         }
         // Collect only characters that appear, sort by start — O(26 log 26) = O(1)
-        let mut present: Vec<(i32, i32)> = intervals.iter().copied().filter(|&(f, _)| f != -1).collect();
+        let mut present: Vec<(i32, i32)> = intervals
+            .iter()
+            .copied()
+            .filter(|&(f, _)| f != -1)
+            .collect();
         present.sort_unstable();
         // Merge overlapping intervals — O(26) = O(1)
         let mut result = Vec::new();
@@ -71,14 +75,32 @@ mod tests {
 
     macro_rules! test_cases {
         ($solution:ty) => {
-            assert_eq!(<$solution>::partition_labels("ababcbacadefegdehijhklij".to_string()), vec![9, 7, 8]);
-            assert_eq!(<$solution>::partition_labels("eccbbbbdec".to_string()), vec![10]);
+            assert_eq!(
+                <$solution>::partition_labels("ababcbacadefegdehijhklij".to_string()),
+                vec![9, 7, 8]
+            );
+            assert_eq!(
+                <$solution>::partition_labels("eccbbbbdec".to_string()),
+                vec![10]
+            );
             assert_eq!(<$solution>::partition_labels("a".to_string()), vec![1]);
             assert_eq!(<$solution>::partition_labels("aaaaa".to_string()), vec![5]);
-            assert_eq!(<$solution>::partition_labels("abcd".to_string()), vec![1, 1, 1, 1]);
-            assert_eq!(<$solution>::partition_labels("aabb".to_string()), vec![2, 2]);
-            assert_eq!(<$solution>::partition_labels("abcbad".to_string()), vec![5, 1]);
-            assert_eq!(<$solution>::partition_labels("abcdefghijklmnopqrstuvwxyza".to_string()), vec![27]);
+            assert_eq!(
+                <$solution>::partition_labels("abcd".to_string()),
+                vec![1, 1, 1, 1]
+            );
+            assert_eq!(
+                <$solution>::partition_labels("aabb".to_string()),
+                vec![2, 2]
+            );
+            assert_eq!(
+                <$solution>::partition_labels("abcbad".to_string()),
+                vec![5, 1]
+            );
+            assert_eq!(
+                <$solution>::partition_labels("abcdefghijklmnopqrstuvwxyza".to_string()),
+                vec![27]
+            );
         };
     }
 

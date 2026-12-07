@@ -36,7 +36,6 @@ struct LRUCache {
     tail: Option<NodePtr>,
 }
 
-
 /**
  * `&self` means the method takes an immutable reference.
  * If you need a mutable reference, change it to `&mut self` instead.
@@ -129,7 +128,10 @@ impl LRUCache {
     /// this method is responsible for removing the node from list.
     fn remove(&mut self, node: &NodePtr) {
         // we will match the node on prev and next
-        match (node.clone().borrow().prev.as_ref(), node.clone().borrow().next.as_ref()) {
+        match (
+            node.clone().borrow().prev.as_ref(),
+            node.clone().borrow().next.as_ref(),
+        ) {
             // meaning only one node so we can remove head
             (None, None) => {
                 self.head = None;
@@ -206,9 +208,9 @@ mod tests {
         c.put(1, 1);
         c.put(2, 2);
         assert_eq!(c.get(1), 1); // 1 is most recent
-        c.put(3, 3);             // evict key 2
+        c.put(3, 3); // evict key 2
         assert_eq!(c.get(2), -1);
-        c.put(4, 4);             // evict key 1
+        c.put(4, 4); // evict key 1
         assert_eq!(c.get(1), -1);
         assert_eq!(c.get(3), 3);
         assert_eq!(c.get(4), 4);
@@ -226,7 +228,7 @@ mod tests {
         c.put(1, 10);
         c.put(2, 20);
         c.put(1, 100); // update + mark 1 as MRU
-        c.put(3, 30);  // evict 2 (LRU), keep 1, 3
+        c.put(3, 30); // evict 2 (LRU), keep 1, 3
         assert_eq!(c.get(1), 100);
         assert_eq!(c.get(2), -1);
         assert_eq!(c.get(3), 30);
@@ -249,7 +251,7 @@ mod tests {
         c.put(2, 2);
         c.put(3, 3);
         assert_eq!(c.get(1), 1); // promote 1; LRU is now 2
-        c.put(4, 4);             // evict 2
+        c.put(4, 4); // evict 2
         assert_eq!(c.get(2), -1);
         assert_eq!(c.get(1), 1);
         assert_eq!(c.get(3), 3);

@@ -9,7 +9,8 @@ impl Solution {
         let n = graph.len();
         let mut color = vec![-1i8; n]; // O(V) space; -1 = unvisited, 0/1 = two colors
 
-        for start in 0..n { // handle disconnected components
+        for start in 0..n {
+            // handle disconnected components
             if color[start] != -1 {
                 continue;
             }
@@ -17,8 +18,10 @@ impl Solution {
             let mut queue = VecDeque::new(); // O(V) space worst case
             queue.push_back(start);
 
-            while let Some(u) = queue.pop_front() { // BFS traversal O(V+E)
-                for &v in &graph[u] { // scan neighbors O(degree(u))
+            while let Some(u) = queue.pop_front() {
+                // BFS traversal O(V+E)
+                for &v in &graph[u] {
+                    // scan neighbors O(degree(u))
                     let v = v as usize;
                     if color[v] == -1 {
                         color[v] = 1 - color[u]; // assign opposite color
@@ -40,12 +43,14 @@ impl Solution {
         let mut parent: Vec<usize> = (0..n).collect(); // O(V) space
         let mut rank = vec![0u32; n]; // O(V) space
 
-        for u in 0..n { // O(V) outer loop
+        for u in 0..n {
+            // O(V) outer loop
             if graph[u].is_empty() {
                 continue;
             }
             let first_neighbor = graph[u][0] as usize;
-            for &v in &graph[u] { // union all neighbors of u together O(degree(u)*α(V))
+            for &v in &graph[u] {
+                // union all neighbors of u together O(degree(u)*α(V))
                 let v = v as usize;
                 Self::union(&mut parent, &mut rank, first_neighbor, v);
             }
@@ -72,7 +77,8 @@ impl Solution {
         if rx == ry {
             return false;
         }
-        match rank[rx].cmp(&rank[ry]) { // union by rank keeps tree flat
+        match rank[rx].cmp(&rank[ry]) {
+            // union by rank keeps tree flat
             std::cmp::Ordering::Less => parent[rx] = ry,
             std::cmp::Ordering::Greater => parent[ry] = rx,
             std::cmp::Ordering::Equal => {

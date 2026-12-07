@@ -15,7 +15,7 @@ impl Solution {
         // O(m * n) time: iterate over every cell exactly once
         for i in 0..m {
             let mut prev = 0i32; // prev_dp[j-1] (top-left diagonal)
-            // O(n) per row
+                                 // O(n) per row
             for j in 0..n {
                 let old = dp[j]; // save prev_dp[j] before overwrite
                 if matrix[i][j] == '1' {

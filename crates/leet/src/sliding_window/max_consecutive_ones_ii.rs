@@ -49,6 +49,9 @@ mod tests {
 
     #[test]
     fn leading_zeros() {
-        assert_eq!(Solution::find_max_consecutive_ones(&[1, 0, 1, 1, 0, 0, 0, 0]), 4);
+        assert_eq!(
+            Solution::find_max_consecutive_ones(&[1, 0, 1, 1, 0, 0, 0, 0]),
+            4
+        );
     }
 }

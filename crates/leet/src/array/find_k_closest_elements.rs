@@ -24,7 +24,13 @@ mod tests {
 
     #[test]
     fn test_find_closest_elements() {
-        assert_eq!(vec![1, 2, 3, 4], Solution::find_closest_elements(vec![1, 2, 3, 4, 5], 4, 3));
-        assert_eq!(vec![1, 1, 2, 3], Solution::find_closest_elements(vec![1, 1, 2, 3, 4, 5], 4, -1));
+        assert_eq!(
+            vec![1, 2, 3, 4],
+            Solution::find_closest_elements(vec![1, 2, 3, 4, 5], 4, 3)
+        );
+        assert_eq!(
+            vec![1, 1, 2, 3],
+            Solution::find_closest_elements(vec![1, 1, 2, 3, 4, 5], 4, -1)
+        );
     }
 }

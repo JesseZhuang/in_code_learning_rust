@@ -1,6 +1,5 @@
 /// leet 1438
 /// Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit
-
 use std::collections::{BTreeMap, VecDeque};
 
 /// O(n) time, O(n) space — monotonic deques

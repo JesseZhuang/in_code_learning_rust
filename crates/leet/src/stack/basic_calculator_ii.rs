@@ -14,10 +14,16 @@ impl Solution {
                 cur = cur * 10 + (c as i64 - '0' as i64); // O(1) per digit
             } else {
                 match prev_op {
-                    '*' => last *= cur,        // fold cur into last
-                    '/' => last /= cur,        // truncate toward zero
-                    '+' => { res += last; last = cur; }
-                    _ => { res += last; last = -cur; } // '-'
+                    '*' => last *= cur, // fold cur into last
+                    '/' => last /= cur, // truncate toward zero
+                    '+' => {
+                        res += last;
+                        last = cur;
+                    }
+                    _ => {
+                        res += last;
+                        last = -cur;
+                    } // '-'
                 }
                 prev_op = c;
                 cur = 0;

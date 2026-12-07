@@ -36,8 +36,8 @@ impl Solution {
             // O(n) per node: push all edges from u to nodes not yet in MST
             for v in 0..n {
                 if !in_mst[v] {
-                    let dist = (points[u][0] - points[v][0]).abs()
-                        + (points[u][1] - points[v][1]).abs();
+                    let dist =
+                        (points[u][0] - points[v][0]).abs() + (points[u][1] - points[v][1]).abs();
                     heap.push(Reverse((dist, v)));
                 }
             }
@@ -59,8 +59,8 @@ impl Solution2 {
         let mut edges: Vec<(i32, usize, usize)> = Vec::with_capacity(n * (n - 1) / 2);
         for i in 0..n {
             for j in (i + 1)..n {
-                let dist = (points[i][0] - points[j][0]).abs()
-                    + (points[i][1] - points[j][1]).abs();
+                let dist =
+                    (points[i][0] - points[j][0]).abs() + (points[i][1] - points[j][1]).abs();
                 edges.push((dist, i, j));
             }
         }
@@ -122,13 +122,7 @@ mod tests {
 
     #[test]
     fn test_example1() {
-        let points = vec![
-            vec![0, 0],
-            vec![2, 2],
-            vec![3, 10],
-            vec![5, 2],
-            vec![7, 0],
-        ];
+        let points = vec![vec![0, 0], vec![2, 2], vec![3, 10], vec![5, 2], vec![7, 0]];
         assert_eq!(Solution::min_cost_connect_points(points.clone()), 20);
         assert_eq!(Solution2::min_cost_connect_points(points), 20);
     }

@@ -53,13 +53,7 @@ impl Solution2 {
         Self::dfs(0, &price, &special, &needs, n)
     }
 
-    fn dfs(
-        idx: usize,
-        price: &[i32],
-        special: &[Vec<i32>],
-        needs: &[i32],
-        n: usize,
-    ) -> i32 {
+    fn dfs(idx: usize, price: &[i32], special: &[Vec<i32>], needs: &[i32], n: usize) -> i32 {
         if idx == special.len() {
             return (0..n).map(|i| needs[i] * price[i]).sum();
         }
@@ -93,10 +87,7 @@ mod tests {
             expected,
             Solution::shopping_offers(price.clone(), special.clone(), needs.clone())
         );
-        assert_eq!(
-            expected,
-            Solution2::shopping_offers(price, special, needs)
-        );
+        assert_eq!(expected, Solution2::shopping_offers(price, special, needs));
     }
 
     #[test]
@@ -166,11 +157,6 @@ mod tests {
 
     #[test]
     fn needs_one_each() {
-        assert_both(
-            vec![5, 5, 5],
-            vec![vec![1, 1, 1, 10]],
-            vec![1, 1, 1],
-            10,
-        );
+        assert_both(vec![5, 5, 5], vec![vec![1, 1, 1, 10]], vec![1, 1, 1], 10);
     }
 }

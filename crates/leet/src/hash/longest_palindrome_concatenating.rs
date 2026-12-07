@@ -48,7 +48,10 @@ mod tests {
 
     #[test]
     fn test_example1() {
-        assert_eq!(Solution::longest_palindrome(to_words(&["lc", "cl", "gg"])), 6);
+        assert_eq!(
+            Solution::longest_palindrome(to_words(&["lc", "cl", "gg"])),
+            6
+        );
     }
 
     #[test]
@@ -61,22 +64,34 @@ mod tests {
 
     #[test]
     fn test_example3() {
-        assert_eq!(Solution::longest_palindrome(to_words(&["cc", "ll", "xx"])), 2);
+        assert_eq!(
+            Solution::longest_palindrome(to_words(&["cc", "ll", "xx"])),
+            2
+        );
     }
 
     #[test]
     fn test_all_palindromic_pairs() {
-        assert_eq!(Solution::longest_palindrome(to_words(&["aa", "aa", "bb", "bb"])), 8);
+        assert_eq!(
+            Solution::longest_palindrome(to_words(&["aa", "aa", "bb", "bb"])),
+            8
+        );
     }
 
     #[test]
     fn test_palindromic_with_center() {
-        assert_eq!(Solution::longest_palindrome(to_words(&["aa", "aa", "aa"])), 6);
+        assert_eq!(
+            Solution::longest_palindrome(to_words(&["aa", "aa", "aa"])),
+            6
+        );
     }
 
     #[test]
     fn test_no_pairs() {
-        assert_eq!(Solution::longest_palindrome(to_words(&["ab", "cd", "ef"])), 0);
+        assert_eq!(
+            Solution::longest_palindrome(to_words(&["ab", "cd", "ef"])),
+            0
+        );
     }
 
     #[test]

@@ -16,7 +16,10 @@ impl Solution {
             let a = &eq[0];
             let b = &eq[1];
             graph.entry(a.clone()).or_default().push((b.clone(), val));
-            graph.entry(b.clone()).or_default().push((a.clone(), 1.0 / val));
+            graph
+                .entry(b.clone())
+                .or_default()
+                .push((a.clone(), 1.0 / val));
         }
 
         let mut results = Vec::with_capacity(queries.len());
@@ -161,12 +164,7 @@ mod tests {
     fn assert_close(result: &[f64], expected: &[f64]) {
         assert_eq!(result.len(), expected.len());
         for (r, e) in result.iter().zip(expected.iter()) {
-            assert!(
-                (r - e).abs() < 1e-5,
-                "expected {}, got {}",
-                e,
-                r
-            );
+            assert!((r - e).abs() < 1e-5, "expected {}, got {}", e, r);
         }
     }
 
@@ -182,23 +180,30 @@ mod tests {
             &["x", "x"],
         ]);
         let expected = vec![6.0, 0.5, -1.0, 1.0, -1.0];
-        assert_close(&Solution::calc_equation(equations.clone(), values.clone(), queries.clone()), &expected);
-        assert_close(&Solution::calc_equation_union_find(equations, values, queries), &expected);
+        assert_close(
+            &Solution::calc_equation(equations.clone(), values.clone(), queries.clone()),
+            &expected,
+        );
+        assert_close(
+            &Solution::calc_equation_union_find(equations, values, queries),
+            &expected,
+        );
     }
 
     #[test]
     fn example2() {
         let equations = s(&[&["a", "b"], &["b", "c"], &["bc", "cd"]]);
         let values = vec![1.5, 2.5, 5.0];
-        let queries = s(&[
-            &["a", "c"],
-            &["c", "b"],
-            &["bc", "cd"],
-            &["cd", "bc"],
-        ]);
+        let queries = s(&[&["a", "c"], &["c", "b"], &["bc", "cd"], &["cd", "bc"]]);
         let expected = vec![3.75, 0.4, 5.0, 0.2];
-        assert_close(&Solution::calc_equation(equations.clone(), values.clone(), queries.clone()), &expected);
-        assert_close(&Solution::calc_equation_union_find(equations, values, queries), &expected);
+        assert_close(
+            &Solution::calc_equation(equations.clone(), values.clone(), queries.clone()),
+            &expected,
+        );
+        assert_close(
+            &Solution::calc_equation_union_find(equations, values, queries),
+            &expected,
+        );
     }
 
     #[test]
@@ -207,8 +212,14 @@ mod tests {
         let values = vec![2.0, 3.0];
         let queries = s(&[&["a", "d"], &["c", "b"]]);
         let expected = vec![-1.0, -1.0];
-        assert_close(&Solution::calc_equation(equations.clone(), values.clone(), queries.clone()), &expected);
-        assert_close(&Solution::calc_equation_union_find(equations, values, queries), &expected);
+        assert_close(
+            &Solution::calc_equation(equations.clone(), values.clone(), queries.clone()),
+            &expected,
+        );
+        assert_close(
+            &Solution::calc_equation_union_find(equations, values, queries),
+            &expected,
+        );
     }
 
     #[test]
@@ -217,7 +228,13 @@ mod tests {
         let values = vec![2.0, 3.0, 4.0, 5.0];
         let queries = s(&[&["a", "e"], &["e", "a"]]);
         let expected = vec![120.0, 1.0 / 120.0];
-        assert_close(&Solution::calc_equation(equations.clone(), values.clone(), queries.clone()), &expected);
-        assert_close(&Solution::calc_equation_union_find(equations, values, queries), &expected);
+        assert_close(
+            &Solution::calc_equation(equations.clone(), values.clone(), queries.clone()),
+            &expected,
+        );
+        assert_close(
+            &Solution::calc_equation_union_find(equations, values, queries),
+            &expected,
+        );
     }
 }

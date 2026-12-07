@@ -31,7 +31,8 @@ impl Solution {
         to_remove.extend(stack);
 
         // Build result string, skipping indices in to_remove
-        chars.iter()
+        chars
+            .iter()
             .enumerate()
             .filter_map(|(i, &ch)| {
                 if to_remove.contains(&i) {
@@ -108,16 +109,10 @@ mod tests {
         );
 
         // All invalid
-        assert_eq!(
-            Solution::min_remove_to_make_valid("))((".to_string()),
-            ""
-        );
+        assert_eq!(Solution::min_remove_to_make_valid("))((".to_string()), "");
 
         // Empty string
-        assert_eq!(
-            Solution::min_remove_to_make_valid("".to_string()),
-            ""
-        );
+        assert_eq!(Solution::min_remove_to_make_valid("".to_string()), "");
 
         // All valid
         assert_eq!(
@@ -126,16 +121,10 @@ mod tests {
         );
 
         // Only open parens
-        assert_eq!(
-            Solution::min_remove_to_make_valid("((((".to_string()),
-            ""
-        );
+        assert_eq!(Solution::min_remove_to_make_valid("((((".to_string()), "");
 
         // Only close parens
-        assert_eq!(
-            Solution::min_remove_to_make_valid("))))".to_string()),
-            ""
-        );
+        assert_eq!(Solution::min_remove_to_make_valid("))))".to_string()), "");
 
         // Nested structure - has 2 unmatched opening parens
         // Input: ( ( a ) ( b ) ( ( c ) )

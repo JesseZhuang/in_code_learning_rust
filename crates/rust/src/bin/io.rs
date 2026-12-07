@@ -7,6 +7,8 @@ fn main() {
     io::stdout().flush().expect("Failed to flush.");
     let mut guess = String::new();
     // variables and references immutable by default
-    io::stdin().read_line(&mut guess).expect("Failed to read line.");
+    io::stdin()
+        .read_line(&mut guess)
+        .expect("Failed to read line.");
     println!("You guessed: {}", guess);
 }

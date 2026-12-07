@@ -12,8 +12,12 @@ impl Solution {
         let mut dp = vec![0i64; high + 1];
         dp[0] = 1;
         for i in 1..=high {
-            if i >= zero { dp[i] += dp[i - zero]; }
-            if i >= one { dp[i] += dp[i - one]; }
+            if i >= zero {
+                dp[i] += dp[i - zero];
+            }
+            if i >= one {
+                dp[i] += dp[i - one];
+            }
             dp[i] %= modv;
         }
         let res: i64 = dp[low..=high].iter().sum::<i64>() % modv;

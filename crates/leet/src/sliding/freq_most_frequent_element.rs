@@ -69,9 +69,9 @@ mod tests {
             (vec![1, 2, 4], 5, 3),
             (vec![1, 4, 8, 13], 5, 2),
             (vec![3, 9, 6], 2, 1),
-            (vec![7], 10, 1),               // single element
-            (vec![5, 5, 5, 5], 0, 4),       // all same
-            (vec![1, 2, 3], 0, 1),          // k = 0
+            (vec![7], 10, 1),              // single element
+            (vec![5, 5, 5, 5], 0, 4),      // all same
+            (vec![1, 2, 3], 0, 1),         // k = 0
             (vec![1, 2, 3, 4, 5], 100, 5), // large k covers all
             (vec![1, 1, 1, 2, 2, 2], 2, 5),
         ]

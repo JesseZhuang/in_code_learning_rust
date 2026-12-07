@@ -35,7 +35,9 @@ mod tests {
     #[test]
     fn test_example1() {
         let products = vec!["mobile", "mouse", "moneypot", "monitor", "mousepad"]
-            .into_iter().map(String::from).collect();
+            .into_iter()
+            .map(String::from)
+            .collect();
         let result = Solution::suggested_products(products, "mouse".to_string());
         assert_eq!(
             result,
@@ -68,7 +70,10 @@ mod tests {
 
     #[test]
     fn test_no_match() {
-        let products = vec!["apple", "apricot"].into_iter().map(String::from).collect();
+        let products = vec!["apple", "apricot"]
+            .into_iter()
+            .map(String::from)
+            .collect();
         let result = Solution::suggested_products(products, "bx".to_string());
         assert_eq!(result, vec![Vec::<String>::new(), Vec::<String>::new()]);
     }

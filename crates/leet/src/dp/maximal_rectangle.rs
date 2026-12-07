@@ -151,21 +151,14 @@ mod tests {
 
     #[test]
     fn test_all_ones() {
-        let matrix = to_matrix(&[
-            &['1', '1', '1'],
-            &['1', '1', '1'],
-            &['1', '1', '1'],
-        ]);
+        let matrix = to_matrix(&[&['1', '1', '1'], &['1', '1', '1'], &['1', '1', '1']]);
         assert_eq!(Solution::maximal_rectangle(matrix.clone()), 9);
         assert_eq!(Solution::maximal_rectangle_dp(matrix), 9);
     }
 
     #[test]
     fn test_all_zeros() {
-        let matrix = to_matrix(&[
-            &['0', '0', '0'],
-            &['0', '0', '0'],
-        ]);
+        let matrix = to_matrix(&[&['0', '0', '0'], &['0', '0', '0']]);
         assert_eq!(Solution::maximal_rectangle(matrix.clone()), 0);
         assert_eq!(Solution::maximal_rectangle_dp(matrix), 0);
     }

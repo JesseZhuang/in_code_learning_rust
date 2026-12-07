@@ -4,7 +4,8 @@ impl Solution {
     /// Bottom-up DP with two variables. O(N) time, O(1) space.
     pub fn rob(nums: Vec<i32>) -> i32 {
         let (mut rob_prev, mut n_rob_prev) = (0, 0);
-        for &n in &nums { // O(N)
+        for &n in &nums {
+            // O(N)
             let rob_cur = n_rob_prev + n;
             n_rob_prev = n_rob_prev.max(rob_prev);
             rob_prev = rob_cur;
@@ -15,12 +16,17 @@ impl Solution {
     /// DP with array. O(N) time, O(N) space.
     pub fn rob_dp_array(nums: Vec<i32>) -> i32 {
         let n = nums.len();
-        if n == 0 { return 0; }
-        if n == 1 { return nums[0]; }
+        if n == 0 {
+            return 0;
+        }
+        if n == 1 {
+            return nums[0];
+        }
         let mut dp = vec![0; n]; // dp[i]: max money robbing from houses 0..=i
         dp[0] = nums[0];
         dp[1] = nums[0].max(nums[1]);
-        for i in 2..n { // O(N)
+        for i in 2..n {
+            // O(N)
             dp[i] = dp[i - 1].max(dp[i - 2] + nums[i]);
         }
         dp[n - 1]

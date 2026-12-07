@@ -5,8 +5,10 @@ impl Solution {
         let n = temperatures.len();
         let mut res = vec![0i32; n]; // O(n) space
         let mut stack: Vec<usize> = Vec::new(); // monotonic decreasing stack of indices, O(n) space
-        for i in 0..n { // O(n)
-            while let Some(&j) = stack.last() { // O(n) total pops
+        for i in 0..n {
+            // O(n)
+            while let Some(&j) = stack.last() {
+                // O(n) total pops
                 if temperatures[j] < temperatures[i] {
                     stack.pop();
                     res[j] = (i - j) as i32;

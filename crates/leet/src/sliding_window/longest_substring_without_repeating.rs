@@ -51,13 +51,31 @@ mod tests {
 
     #[test]
     fn test_examples() {
-        assert_eq!(Solution::length_of_longest_substring("abcabcbb".to_string()), 3);
-        assert_eq!(Solution::length_of_longest_substring("bbbbb".to_string()), 1);
-        assert_eq!(Solution::length_of_longest_substring("pwwkew".to_string()), 3);
+        assert_eq!(
+            Solution::length_of_longest_substring("abcabcbb".to_string()),
+            3
+        );
+        assert_eq!(
+            Solution::length_of_longest_substring("bbbbb".to_string()),
+            1
+        );
+        assert_eq!(
+            Solution::length_of_longest_substring("pwwkew".to_string()),
+            3
+        );
 
-        assert_eq!(Solution::length_of_longest_substring_set("abcabcbb".to_string()), 3);
-        assert_eq!(Solution::length_of_longest_substring_set("bbbbb".to_string()), 1);
-        assert_eq!(Solution::length_of_longest_substring_set("pwwkew".to_string()), 3);
+        assert_eq!(
+            Solution::length_of_longest_substring_set("abcabcbb".to_string()),
+            3
+        );
+        assert_eq!(
+            Solution::length_of_longest_substring_set("bbbbb".to_string()),
+            1
+        );
+        assert_eq!(
+            Solution::length_of_longest_substring_set("pwwkew".to_string()),
+            3
+        );
     }
 
     #[test]
@@ -69,18 +87,30 @@ mod tests {
     #[test]
     fn test_single_char() {
         assert_eq!(Solution::length_of_longest_substring("a".to_string()), 1);
-        assert_eq!(Solution::length_of_longest_substring_set("a".to_string()), 1);
+        assert_eq!(
+            Solution::length_of_longest_substring_set("a".to_string()),
+            1
+        );
     }
 
     #[test]
     fn test_all_unique() {
-        assert_eq!(Solution::length_of_longest_substring("abcde".to_string()), 5);
-        assert_eq!(Solution::length_of_longest_substring_set("abcde".to_string()), 5);
+        assert_eq!(
+            Solution::length_of_longest_substring("abcde".to_string()),
+            5
+        );
+        assert_eq!(
+            Solution::length_of_longest_substring_set("abcde".to_string()),
+            5
+        );
     }
 
     #[test]
     fn test_duplicate_at_edges() {
         assert_eq!(Solution::length_of_longest_substring("abca".to_string()), 3);
-        assert_eq!(Solution::length_of_longest_substring_set("abca".to_string()), 3);
+        assert_eq!(
+            Solution::length_of_longest_substring_set("abca".to_string()),
+            3
+        );
     }
 }

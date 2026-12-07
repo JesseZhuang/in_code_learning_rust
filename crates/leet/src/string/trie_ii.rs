@@ -1,5 +1,4 @@
 /// LeetCode 1804
-
 use std::collections::HashMap;
 
 #[derive(Default)]
@@ -10,7 +9,9 @@ pub struct TrieII {
 }
 
 impl TrieII {
-    pub fn new() -> Self { TrieII::default() }
+    pub fn new() -> Self {
+        TrieII::default()
+    }
 
     pub fn insert(&mut self, word: &str) {
         let mut cur = self;

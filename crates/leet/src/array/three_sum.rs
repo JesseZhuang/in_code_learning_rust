@@ -148,17 +148,11 @@ mod tests {
 
     #[test]
     fn multiple_triplets() {
-        check(
-            vec![-2, 0, 1, 1, 2],
-            vec![vec![-2, 0, 2], vec![-2, 1, 1]],
-        );
+        check(vec![-2, 0, 1, 1, 2], vec![vec![-2, 0, 2], vec![-2, 1, 1]]);
     }
 
     #[test]
     fn large_duplicates() {
-        check(
-            vec![-1, -1, -1, 0, 1, 1, 1],
-            vec![vec![-1, 0, 1]],
-        );
+        check(vec![-1, -1, -1, 0, 1, 1, 1], vec![vec![-1, 0, 1]]);
     }
 }

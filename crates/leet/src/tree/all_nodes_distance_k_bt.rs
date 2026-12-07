@@ -98,11 +98,15 @@ impl Solution {
                 let n = n.borrow();
                 if n.val == target {
                     // Collect nodes at distance k in target's subtree
-                    collect_subtree(&Some(Rc::new(RefCell::new(TreeNode {
-                        val: n.val,
-                        left: n.left.clone(),
-                        right: n.right.clone(),
-                    }))), k, result);
+                    collect_subtree(
+                        &Some(Rc::new(RefCell::new(TreeNode {
+                            val: n.val,
+                            left: n.left.clone(),
+                            right: n.right.clone(),
+                        }))),
+                        k,
+                        result,
+                    );
                     return 0;
                 }
 

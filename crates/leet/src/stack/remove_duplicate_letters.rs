@@ -39,7 +39,10 @@ mod tests {
     #[test]
     fn test_examples() {
         assert_eq!(Solution::remove_duplicate_letters("bcabc".into()), "abc");
-        assert_eq!(Solution::remove_duplicate_letters("cbacdcbc".into()), "acdb");
+        assert_eq!(
+            Solution::remove_duplicate_letters("cbacdcbc".into()),
+            "acdb"
+        );
     }
 
     #[test]

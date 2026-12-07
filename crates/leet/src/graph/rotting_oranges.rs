@@ -3,8 +3,7 @@ use std::collections::VecDeque;
 /// leet 994, 0 ms, 2.25 mb
 impl Solution {
     pub fn oranges_rotting(mut grid: Vec<Vec<i32>>) -> i32 {
-        let (m, n, mut res, mut fresh, mut q) =
-            (grid.len(), grid[0].len(), 0, 0, VecDeque::new());
+        let (m, n, mut res, mut fresh, mut q) = (grid.len(), grid[0].len(), 0, 0, VecDeque::new());
         for i in 0..m {
             for j in 0..n {
                 match grid[i][j] {
@@ -19,7 +18,9 @@ impl Solution {
                 let (x, y) = q.pop_front().expect("not empty");
                 for (dx, dy) in vec![(0, usize::MAX), (usize::MAX, 0), (0, 1), (1, 0)] {
                     let (nx, ny) = (x + dx, y + dy);
-                    if nx > m - 1 || ny > n - 1 || grid[nx][ny] == 2 || grid[nx][ny] == 0 { continue; }
+                    if nx > m - 1 || ny > n - 1 || grid[nx][ny] == 2 || grid[nx][ny] == 0 {
+                        continue;
+                    }
                     fresh -= 1;
                     grid[nx][ny] = 2;
                     q.push_back((nx, ny));
@@ -27,7 +28,11 @@ impl Solution {
             }
             res += 1;
         }
-        if fresh == 0 { res } else { -1 }
+        if fresh == 0 {
+            res
+        } else {
+            -1
+        }
     }
 }
 

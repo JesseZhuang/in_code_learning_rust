@@ -193,13 +193,6 @@ mod tests {
     #[test]
     fn test_disconnected_components() {
         // Two components: {0,1} and {2,3}
-        run_both(
-            4,
-            vec![vec![0, 1], vec![2, 3]],
-            vec![0.5, 0.7],
-            0,
-            3,
-            0.0,
-        );
+        run_both(4, vec![vec![0, 1], vec![2, 3]], vec![0.5, 0.7], 0, 3, 0.0);
     }
 }

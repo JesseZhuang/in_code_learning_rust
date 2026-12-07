@@ -27,24 +27,36 @@ mod tests {
 
     #[test]
     fn test_3x3() {
-        let matrix = vec![vec![1,2,3],vec![4,5,6],vec![7,8,9]];
-        assert_eq!(Solution::spiral_order(matrix), vec![1,2,3,6,9,8,7,4,5]);
+        let matrix = vec![vec![1, 2, 3], vec![4, 5, 6], vec![7, 8, 9]];
+        assert_eq!(
+            Solution::spiral_order(matrix),
+            vec![1, 2, 3, 6, 9, 8, 7, 4, 5]
+        );
     }
 
     #[test]
     fn test_3x4() {
-        let matrix = vec![vec![1,2,3,4],vec![5,6,7,8],vec![9,10,11,12]];
-        assert_eq!(Solution::spiral_order(matrix), vec![1,2,3,4,8,12,11,10,9,5,6,7]);
+        let matrix = vec![vec![1, 2, 3, 4], vec![5, 6, 7, 8], vec![9, 10, 11, 12]];
+        assert_eq!(
+            Solution::spiral_order(matrix),
+            vec![1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]
+        );
     }
 
     #[test]
     fn test_single_row() {
-        assert_eq!(Solution::spiral_order(vec![vec![1,2,3,4]]), vec![1,2,3,4]);
+        assert_eq!(
+            Solution::spiral_order(vec![vec![1, 2, 3, 4]]),
+            vec![1, 2, 3, 4]
+        );
     }
 
     #[test]
     fn test_single_column() {
-        assert_eq!(Solution::spiral_order(vec![vec![1],vec![2],vec![3]]), vec![1,2,3]);
+        assert_eq!(
+            Solution::spiral_order(vec![vec![1], vec![2], vec![3]]),
+            vec![1, 2, 3]
+        );
     }
 
     #[test]
@@ -54,12 +66,23 @@ mod tests {
 
     #[test]
     fn test_2x2() {
-        assert_eq!(Solution::spiral_order(vec![vec![1,2],vec![3,4]]), vec![1,2,4,3]);
+        assert_eq!(
+            Solution::spiral_order(vec![vec![1, 2], vec![3, 4]]),
+            vec![1, 2, 4, 3]
+        );
     }
 
     #[test]
     fn test_4x3() {
-        let matrix = vec![vec![1,2,3],vec![4,5,6],vec![7,8,9],vec![10,11,12]];
-        assert_eq!(Solution::spiral_order(matrix), vec![1,2,3,6,9,12,11,10,7,4,5,8]);
+        let matrix = vec![
+            vec![1, 2, 3],
+            vec![4, 5, 6],
+            vec![7, 8, 9],
+            vec![10, 11, 12],
+        ];
+        assert_eq!(
+            Solution::spiral_order(matrix),
+            vec![1, 2, 3, 6, 9, 12, 11, 10, 7, 4, 5, 8]
+        );
     }
 }

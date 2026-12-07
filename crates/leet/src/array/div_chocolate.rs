@@ -9,10 +9,16 @@ impl Solution {
     pub fn maximize_sweetness(sweetness: Vec<i32>, k: i32) -> i32 {
         // write your code here
         let (mut l, mut r) = (0, 0);
-        for s in &sweetness { r += s }
+        for s in &sweetness {
+            r += s
+        }
         while l < r {
             let m = l + (r - l) / 2;
-            if Solution::pieces(&sweetness, m) < k + 1 { r = m } else { l = m + 1 }
+            if Solution::pieces(&sweetness, m) < k + 1 {
+                r = m
+            } else {
+                l = m + 1
+            }
         }
         l - 1
     }

@@ -53,7 +53,8 @@ impl Solution {
         events.sort_unstable();
 
         // O(q) space — pair each person with their original index
-        let mut queries: Vec<(i32, usize)> = people.iter().enumerate().map(|(i, &t)| (t, i)).collect();
+        let mut queries: Vec<(i32, usize)> =
+            people.iter().enumerate().map(|(i, &t)| (t, i)).collect();
         // O(q log q) sort queries by time
         queries.sort_unstable();
 
@@ -82,31 +83,52 @@ mod tests {
     fn test_example1() {
         let flowers = vec![vec![1, 6], vec![3, 7], vec![9, 12], vec![4, 13]];
         let people = vec![2, 3, 7, 11];
-        assert_eq!(Solution::full_bloom_flowers(flowers.clone(), people.clone()), vec![1, 2, 2, 2]);
-        assert_eq!(Solution::full_bloom_flowers_sweep(flowers, people), vec![1, 2, 2, 2]);
+        assert_eq!(
+            Solution::full_bloom_flowers(flowers.clone(), people.clone()),
+            vec![1, 2, 2, 2]
+        );
+        assert_eq!(
+            Solution::full_bloom_flowers_sweep(flowers, people),
+            vec![1, 2, 2, 2]
+        );
     }
 
     #[test]
     fn test_example2() {
         let flowers = vec![vec![1, 10], vec![3, 3]];
         let people = vec![3, 3, 2];
-        assert_eq!(Solution::full_bloom_flowers(flowers.clone(), people.clone()), vec![2, 2, 1]);
-        assert_eq!(Solution::full_bloom_flowers_sweep(flowers, people), vec![2, 2, 1]);
+        assert_eq!(
+            Solution::full_bloom_flowers(flowers.clone(), people.clone()),
+            vec![2, 2, 1]
+        );
+        assert_eq!(
+            Solution::full_bloom_flowers_sweep(flowers, people),
+            vec![2, 2, 1]
+        );
     }
 
     #[test]
     fn test_single_flower_single_person() {
         let flowers = vec![vec![5, 10]];
         let people = vec![4, 5, 7, 10, 11];
-        assert_eq!(Solution::full_bloom_flowers(flowers.clone(), people.clone()), vec![0, 1, 1, 1, 0]);
-        assert_eq!(Solution::full_bloom_flowers_sweep(flowers, people), vec![0, 1, 1, 1, 0]);
+        assert_eq!(
+            Solution::full_bloom_flowers(flowers.clone(), people.clone()),
+            vec![0, 1, 1, 1, 0]
+        );
+        assert_eq!(
+            Solution::full_bloom_flowers_sweep(flowers, people),
+            vec![0, 1, 1, 1, 0]
+        );
     }
 
     #[test]
     fn test_no_overlap() {
         let flowers = vec![vec![1, 2], vec![4, 5]];
         let people = vec![3];
-        assert_eq!(Solution::full_bloom_flowers(flowers.clone(), people.clone()), vec![0]);
+        assert_eq!(
+            Solution::full_bloom_flowers(flowers.clone(), people.clone()),
+            vec![0]
+        );
         assert_eq!(Solution::full_bloom_flowers_sweep(flowers, people), vec![0]);
     }
 
@@ -114,15 +136,27 @@ mod tests {
     fn test_all_overlap() {
         let flowers = vec![vec![1, 10], vec![1, 10], vec![1, 10]];
         let people = vec![1, 5, 10];
-        assert_eq!(Solution::full_bloom_flowers(flowers.clone(), people.clone()), vec![3, 3, 3]);
-        assert_eq!(Solution::full_bloom_flowers_sweep(flowers, people), vec![3, 3, 3]);
+        assert_eq!(
+            Solution::full_bloom_flowers(flowers.clone(), people.clone()),
+            vec![3, 3, 3]
+        );
+        assert_eq!(
+            Solution::full_bloom_flowers_sweep(flowers, people),
+            vec![3, 3, 3]
+        );
     }
 
     #[test]
     fn test_person_at_boundary() {
         let flowers = vec![vec![2, 5], vec![3, 7]];
         let people = vec![2, 5, 7, 8];
-        assert_eq!(Solution::full_bloom_flowers(flowers.clone(), people.clone()), vec![1, 2, 1, 0]);
-        assert_eq!(Solution::full_bloom_flowers_sweep(flowers, people), vec![1, 2, 1, 0]);
+        assert_eq!(
+            Solution::full_bloom_flowers(flowers.clone(), people.clone()),
+            vec![1, 2, 1, 0]
+        );
+        assert_eq!(
+            Solution::full_bloom_flowers_sweep(flowers, people),
+            vec![1, 2, 1, 0]
+        );
     }
 }

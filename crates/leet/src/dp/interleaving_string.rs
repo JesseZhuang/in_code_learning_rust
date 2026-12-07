@@ -24,8 +24,8 @@ impl Solution {
             dp[0] = dp[0] && a[i - 1] == c[i - 1];
             for j in 1..=n {
                 // O(1) per cell
-                dp[j] = (dp[j] && a[i - 1] == c[i + j - 1])
-                    || (dp[j - 1] && b[j - 1] == c[i + j - 1]);
+                dp[j] =
+                    (dp[j] && a[i - 1] == c[i + j - 1]) || (dp[j - 1] && b[j - 1] == c[i + j - 1]);
             }
         }
         dp[n]
@@ -72,13 +72,17 @@ mod tests {
             Solution::is_interleave(s1.into(), s2.into(), s3.into()),
             expected,
             "1D: is_interleave({:?}, {:?}, {:?})",
-            s1, s2, s3
+            s1,
+            s2,
+            s3
         );
         assert_eq!(
             Solution::is_interleave_2d(s1.into(), s2.into(), s3.into()),
             expected,
             "2D: is_interleave_2d({:?}, {:?}, {:?})",
-            s1, s2, s3
+            s1,
+            s2,
+            s3
         );
     }
 

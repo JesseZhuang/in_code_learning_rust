@@ -65,7 +65,10 @@ mod tests {
     #[test]
     fn example1() {
         let head = from_vec(&[1, 2, 3, 4, 5]);
-        assert_eq!(to_vec(Solution::remove_nth_from_end(head, 2)), vec![1, 2, 3, 5]);
+        assert_eq!(
+            to_vec(Solution::remove_nth_from_end(head, 2)),
+            vec![1, 2, 3, 5]
+        );
     }
 
     #[test]
@@ -89,7 +92,10 @@ mod tests {
     #[test]
     fn example1_v2() {
         let head = from_vec(&[1, 2, 3, 4, 5]);
-        assert_eq!(to_vec(Solution::remove_nth_from_end_v2(head, 2)), vec![1, 2, 3, 5]);
+        assert_eq!(
+            to_vec(Solution::remove_nth_from_end_v2(head, 2)),
+            vec![1, 2, 3, 5]
+        );
     }
 
     #[test]

@@ -10,7 +10,9 @@ impl Solution {
                 let first_match = i < n && (s[i] == p[j] || p[j] == b'.');
                 if j + 1 < m && p[j + 1] == b'*' {
                     dp[i][j] = dp[i][j + 2] || (first_match && dp[i + 1][j]);
-                } else { dp[i][j] = first_match && dp[i + 1][j + 1]; }
+                } else {
+                    dp[i][j] = first_match && dp[i + 1][j + 1];
+                }
             }
         }
         dp[0][0]

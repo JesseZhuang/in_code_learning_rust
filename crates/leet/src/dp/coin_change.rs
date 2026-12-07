@@ -1,5 +1,4 @@
 /// leet 322
-
 use std::collections::VecDeque;
 
 impl Solution {
@@ -8,20 +7,28 @@ impl Solution {
         let m = amount as usize;
         let mut dp = vec![i32::MAX; m + 1]; // dp[i]: min coins for amount i
         dp[0] = 0;
-        for &coin in &coins { // O(N)
+        for &coin in &coins {
+            // O(N)
             let c = coin as usize;
-            for i in c..=m { // O(M)
+            for i in c..=m {
+                // O(M)
                 if dp[i - c] != i32::MAX {
                     dp[i] = dp[i].min(dp[i - c] + 1);
                 }
             }
         }
-        if dp[m] == i32::MAX { -1 } else { dp[m] }
+        if dp[m] == i32::MAX {
+            -1
+        } else {
+            dp[m]
+        }
     }
 
     /// BFS shortest path. O(N*M) time, O(M) space.
     pub fn coin_change_bfs(coins: Vec<i32>, amount: i32) -> i32 {
-        if amount == 0 { return 0; }
+        if amount == 0 {
+            return 0;
+        }
         let m = amount as usize;
         let mut visited = vec![false; m + 1];
         let mut q = VecDeque::new();
@@ -30,10 +37,14 @@ impl Solution {
         let mut count = 0;
         while !q.is_empty() {
             let sz = q.len();
-            for _ in 0..sz { // O(level size)
+            for _ in 0..sz {
+                // O(level size)
                 let cur = q.pop_front().unwrap();
-                if cur == 0 { return count; }
-                for &coin in &coins { // O(N)
+                if cur == 0 {
+                    return count;
+                }
+                for &coin in &coins {
+                    // O(N)
                     let nxt = cur - coin;
                     if nxt >= 0 && !visited[nxt as usize] {
                         q.push_back(nxt);

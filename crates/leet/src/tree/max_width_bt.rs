@@ -52,8 +52,20 @@ impl Solution {
             *max_width = (*max_width).max(width);
             let n = node.borrow();
             let normalized = pos - first_pos[&depth]; // normalize to prevent overflow
-            dfs(n.left.clone(), depth + 1, normalized * 2, first_pos, max_width);
-            dfs(n.right.clone(), depth + 1, normalized * 2 + 1, first_pos, max_width);
+            dfs(
+                n.left.clone(),
+                depth + 1,
+                normalized * 2,
+                first_pos,
+                max_width,
+            );
+            dfs(
+                n.right.clone(),
+                depth + 1,
+                normalized * 2 + 1,
+                first_pos,
+                max_width,
+            );
         }
         let mut first_pos = HashMap::new();
         let mut max_width: u64 = 0;

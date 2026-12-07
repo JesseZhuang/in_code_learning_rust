@@ -1,5 +1,4 @@
 /// LeetCode 105: Construct Binary Tree from Preorder and Inorder Traversal
-
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -12,7 +11,8 @@ pub struct Solution;
 
 impl Solution {
     pub fn build_tree(preorder: Vec<i32>, inorder: Vec<i32>) -> Option<Rc<RefCell<TreeNode>>> {
-        let inorder_map: HashMap<i32, usize> = inorder.iter().enumerate().map(|(i, &v)| (v, i)).collect();
+        let inorder_map: HashMap<i32, usize> =
+            inorder.iter().enumerate().map(|(i, &v)| (v, i)).collect();
         Self::helper(&preorder, &mut 0, 0, inorder.len() as i32 - 1, &inorder_map)
     }
 

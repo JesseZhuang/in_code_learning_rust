@@ -66,7 +66,13 @@ mod tests {
 
     /// Helper: normalize subsets for order-independent comparison.
     fn to_set(subsets: Vec<Vec<i32>>) -> HashSet<Vec<i32>> {
-        subsets.into_iter().map(|mut v| { v.sort(); v }).collect()
+        subsets
+            .into_iter()
+            .map(|mut v| {
+                v.sort();
+                v
+            })
+            .collect()
     }
 
     fn run_both(nums: Vec<i32>, expected_count: usize) {

@@ -87,10 +87,7 @@ mod tests {
         // 999 + 1 = 1000 => [9,9,9] + [1] = [0,0,0,1]
         let l1 = from_vec(&[9, 9, 9]);
         let l2 = from_vec(&[1]);
-        assert_eq!(
-            to_vec(Solution::add_two_numbers(l1, l2)),
-            vec![0, 0, 0, 1]
-        );
+        assert_eq!(to_vec(Solution::add_two_numbers(l1, l2)), vec![0, 0, 0, 1]);
     }
 
     #[test]
@@ -142,10 +139,7 @@ mod tests {
     fn test_recursive_both_zeros() {
         let l1 = from_vec(&[0]);
         let l2 = from_vec(&[0]);
-        assert_eq!(
-            to_vec(Solution::add_two_numbers_recursive(l1, l2)),
-            vec![0]
-        );
+        assert_eq!(to_vec(Solution::add_two_numbers_recursive(l1, l2)), vec![0]);
     }
 
     #[test]

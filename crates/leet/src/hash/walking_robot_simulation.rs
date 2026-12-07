@@ -39,13 +39,25 @@ mod tests {
     #[test]
     fn test() {
         assert_eq!(Solution::robot_sim(vec![4, -1, 3], vec![]), 25);
-        assert_eq!(Solution::robot_sim(vec![4, -1, 4, -2, 4], vec![vec![2, 4]]), 65);
-        assert_eq!(Solution::robot_sim(vec![6, -1, -1, 6], vec![vec![0, 0]]), 36);
+        assert_eq!(
+            Solution::robot_sim(vec![4, -1, 4, -2, 4], vec![vec![2, 4]]),
+            65
+        );
+        assert_eq!(
+            Solution::robot_sim(vec![6, -1, -1, 6], vec![vec![0, 0]]),
+            36
+        );
         assert_eq!(Solution::robot_sim(vec![-2, -1, -2, -1], vec![]), 0);
         assert_eq!(Solution::robot_sim(vec![1], vec![]), 1);
         assert_eq!(Solution::robot_sim(vec![4], vec![vec![0, 1]]), 0);
-        assert_eq!(Solution::robot_sim(vec![4, -1, 3, -1, 2, -1, 1], vec![]), 25);
+        assert_eq!(
+            Solution::robot_sim(vec![4, -1, 3, -1, 2, -1, 1], vec![]),
+            25
+        );
         assert_eq!(Solution::robot_sim(vec![-2, 3], vec![]), 9);
-        assert_eq!(Solution::robot_sim(vec![9, -1, 9], vec![vec![0, 3], vec![3, 2]]), 8);
+        assert_eq!(
+            Solution::robot_sim(vec![9, -1, 9], vec![vec![0, 3], vec![3, 2]]),
+            8
+        );
     }
 }

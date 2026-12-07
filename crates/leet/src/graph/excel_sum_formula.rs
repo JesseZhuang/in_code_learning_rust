@@ -231,8 +231,7 @@ impl Solution2 {
 
     pub fn sum(&mut self, row: i32, column: &str, numbers: Vec<String>) -> i32 {
         let target = cell(row, column);
-        self.formulas
-            .insert(target, parse_formula(&numbers));
+        self.formulas.insert(target, parse_formula(&numbers));
         self.get(row, column)
     }
 
@@ -335,10 +334,7 @@ mod tests {
         x.set(1, "B", 2);
         x.set(2, "A", 3);
         x.set(2, "B", 4);
-        assert_eq!(
-            x.sum(3, "D", vec!["A1:B2".into(), "B1:B2".into()]),
-            16
-        );
+        assert_eq!(x.sum(3, "D", vec!["A1:B2".into(), "B1:B2".into()]), 16);
         x.set(2, "B", 5);
         assert_eq!(x.get(3, "D"), 18);
     }

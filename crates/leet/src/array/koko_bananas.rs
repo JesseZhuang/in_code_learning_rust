@@ -4,7 +4,11 @@ impl Solution {
         let (mut l, mut r) = (1, *piles.iter().max().expect("piles non-empty"));
         while l < r {
             let m = l + (r - l) / 2;
-            if Self::feasible(&piles, h, m) { r = m } else { l = m + 1 }
+            if Self::feasible(&piles, h, m) {
+                r = m
+            } else {
+                l = m + 1
+            }
         }
         l
     }

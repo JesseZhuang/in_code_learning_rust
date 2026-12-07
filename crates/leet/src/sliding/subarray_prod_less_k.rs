@@ -3,7 +3,9 @@
 /// 0 ms, 2.6 mb
 impl Solution {
     pub fn num_subarray_product_less_than_k(nums: Vec<i32>, k: i32) -> i32 {
-        if k <= 1 { return 0; }
+        if k <= 1 {
+            return 0;
+        }
         let (mut res, mut prod, mut l, mut r, n) = (0, 1, 0, 0, nums.len());
         while r < n {
             prod *= nums[r];

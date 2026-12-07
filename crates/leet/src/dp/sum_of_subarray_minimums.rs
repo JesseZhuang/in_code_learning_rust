@@ -10,13 +10,14 @@ impl Solution {
         let n = arr.len();
         let mut result: i64 = 0;
         let mut stack: Vec<usize> = Vec::new(); // indices
-        // Sentinel: prepend and append 0
+                                                // Sentinel: prepend and append 0
         let arr: Vec<i32> = std::iter::once(0)
             .chain(arr.into_iter())
             .chain(std::iter::once(0))
             .collect();
 
-        for i in 0..arr.len() { // O(n), each index pushed/popped once
+        for i in 0..arr.len() {
+            // O(n), each index pushed/popped once
             while !stack.is_empty() && arr[*stack.last().unwrap()] > arr[i] {
                 let mid = stack.pop().unwrap();
                 let left = (mid - *stack.last().unwrap()) as i64;

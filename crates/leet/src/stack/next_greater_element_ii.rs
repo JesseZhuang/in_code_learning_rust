@@ -5,8 +5,10 @@ impl Solution {
         let n = nums.len();
         let mut res = vec![-1i32; n]; // O(n) space
         let mut stack: Vec<usize> = Vec::new(); // monotonic decreasing stack of indices, O(n) space
-        for i in 0..2 * n { // O(n), each index pushed/popped at most once
-            while let Some(&j) = stack.last() { // O(n) total pops
+        for i in 0..2 * n {
+            // O(n), each index pushed/popped at most once
+            while let Some(&j) = stack.last() {
+                // O(n) total pops
                 if nums[j] < nums[i % n] {
                     stack.pop();
                     res[j] = nums[i % n];
@@ -57,14 +59,8 @@ mod tests {
             Solution::next_greater_elements(vec![3, 1, 5, 2, 4]),
             vec![5, 5, -1, 4, 5]
         );
-        assert_eq!(
-            Solution::next_greater_elements(vec![1, 2]),
-            vec![2, -1]
-        );
-        assert_eq!(
-            Solution::next_greater_elements(vec![2, 2]),
-            vec![-1, -1]
-        );
+        assert_eq!(Solution::next_greater_elements(vec![1, 2]), vec![2, -1]);
+        assert_eq!(Solution::next_greater_elements(vec![2, 2]), vec![-1, -1]);
         assert_eq!(
             Solution::next_greater_elements(vec![-1, -3, 0]),
             vec![0, 0, -1]

@@ -1,5 +1,4 @@
 /// leet 502
-
 use std::collections::BinaryHeap;
 
 pub struct Solution;

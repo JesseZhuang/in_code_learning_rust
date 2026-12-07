@@ -1,5 +1,4 @@
 /// leet 2352
-
 use std::collections::HashMap;
 
 pub struct Solution;
@@ -50,7 +49,12 @@ mod tests {
     fn official_examples() {
         assert_both_approaches(vec![vec![3, 2, 1], vec![1, 7, 6], vec![2, 7, 7]], 1);
         assert_both_approaches(
-            vec![vec![3, 1, 2, 2], vec![1, 4, 4, 5], vec![2, 4, 2, 2], vec![2, 4, 2, 2]],
+            vec![
+                vec![3, 1, 2, 2],
+                vec![1, 4, 4, 5],
+                vec![2, 4, 2, 2],
+                vec![2, 4, 2, 2],
+            ],
             3,
         );
     }

@@ -9,9 +9,11 @@ impl Solution {
         let m = amount as usize;
         let mut dp = vec![0; m + 1]; // dp[i]: number of combinations for amount i
         dp[0] = 1;
-        for &coin in &coins { // O(N)
+        for &coin in &coins {
+            // O(N)
             let c = coin as usize;
-            for i in c..=m { // O(M)
+            for i in c..=m {
+                // O(M)
                 dp[i] += dp[i - c];
             }
         }
@@ -28,9 +30,11 @@ impl Solution {
         for i in 0..=n {
             dp[i][0] = 1; // one way to make amount 0: use no coins
         }
-        for i in 1..=n { // O(N)
+        for i in 1..=n {
+            // O(N)
             let c = coins[i - 1] as usize;
-            for j in 1..=m { // O(M)
+            for j in 1..=m {
+                // O(M)
                 dp[i][j] = dp[i - 1][j]; // don't use coin i
                 if j >= c {
                     dp[i][j] += dp[i][j - c]; // use coin i (unlimited)

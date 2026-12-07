@@ -3,20 +3,20 @@
 // leet code categories as mods
 mod array;
 mod binary_search;
-mod sliding_window;
-mod hash;
-mod tree;
-mod string;
-mod structs;
-mod dp;
-mod deque;
 mod bit;
+mod deque;
+mod dp;
 mod graph;
+mod hash;
 mod heap;
 mod list;
-mod sliding;
-mod stack;
 mod math;
+mod sliding;
+mod sliding_window;
+mod stack;
+mod string;
+mod structs;
+mod tree;
 
 pub fn add(left: usize, right: usize) -> usize {
     left + right

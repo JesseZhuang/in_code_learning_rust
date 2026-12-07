@@ -1,7 +1,7 @@
 // lc 692 - Top K Frequent Words
 
-use std::collections::{BinaryHeap, HashMap};
 use std::cmp::Ordering;
+use std::collections::{BinaryHeap, HashMap};
 
 pub struct Solution;
 
@@ -34,15 +34,18 @@ impl Solution {
     pub fn top_k_frequent(words: Vec<String>, k: i32) -> Vec<String> {
         let k = k as usize;
         let mut count: HashMap<String, usize> = HashMap::new();
-        for word in &words { // O(n) count frequencies
+        for word in &words {
+            // O(n) count frequencies
             *count.entry(word.clone()).or_insert(0) += 1;
         }
         let mut heap: BinaryHeap<WordFreq> = BinaryHeap::new(); // max-heap by (freq, reverse-lex)
-        for (word, freq) in count { // O(m log m) where m = unique words
+        for (word, freq) in count {
+            // O(m log m) where m = unique words
             heap.push(WordFreq { word, freq });
         }
         let mut res = Vec::with_capacity(k);
-        for _ in 0..k { // O(k log m) pop k times
+        for _ in 0..k {
+            // O(k log m) pop k times
             res.push(heap.pop().unwrap().word);
         }
         res
@@ -54,15 +57,18 @@ impl Solution {
         let k = k as usize;
         let n = words.len();
         let mut count: HashMap<String, usize> = HashMap::new();
-        for word in &words { // O(n) count frequencies
+        for word in &words {
+            // O(n) count frequencies
             *count.entry(word.clone()).or_insert(0) += 1;
         }
         let mut buckets: Vec<Vec<String>> = vec![vec![]; n + 1]; // index = frequency
-        for (word, freq) in count { // O(m) distribute into buckets
+        for (word, freq) in count {
+            // O(m) distribute into buckets
             buckets[freq].push(word);
         }
         let mut res = Vec::with_capacity(k);
-        for freq in (1..=n).rev() { // collect from highest freq bucket
+        for freq in (1..=n).rev() {
+            // collect from highest freq bucket
             buckets[freq].sort(); // sort each bucket lexicographically
             for word in &buckets[freq] {
                 res.push(word.clone());
@@ -104,10 +110,7 @@ mod tests {
 
     #[test]
     fn test_heap_single_word() {
-        assert_eq!(
-            Solution::top_k_frequent(s(&["hello"]), 1),
-            s(&["hello"])
-        );
+        assert_eq!(Solution::top_k_frequent(s(&["hello"]), 1), s(&["hello"]));
     }
 
     #[test]
@@ -129,7 +132,10 @@ mod tests {
     #[test]
     fn test_bucket_basic() {
         assert_eq!(
-            Solution::top_k_frequent_bucket(s(&["i", "love", "leetcode", "i", "love", "coding"]), 2),
+            Solution::top_k_frequent_bucket(
+                s(&["i", "love", "leetcode", "i", "love", "coding"]),
+                2
+            ),
             s(&["i", "love"])
         );
     }

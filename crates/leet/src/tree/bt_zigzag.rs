@@ -2,7 +2,6 @@
 ///
 /// Given the root of a binary tree, return the zigzag level order traversal of its nodes' values
 /// (i.e., from left to right, then right to left for the next level, and alternate between).
-
 use std::cell::RefCell;
 use std::collections::VecDeque;
 use std::rc::Rc;
@@ -77,7 +76,11 @@ impl Solution {
 mod tests {
     use super::*;
 
-    fn node(val: i32, left: Option<Rc<RefCell<TreeNode>>>, right: Option<Rc<RefCell<TreeNode>>>) -> Option<Rc<RefCell<TreeNode>>> {
+    fn node(
+        val: i32,
+        left: Option<Rc<RefCell<TreeNode>>>,
+        right: Option<Rc<RefCell<TreeNode>>>,
+    ) -> Option<Rc<RefCell<TreeNode>>> {
         Some(Rc::new(RefCell::new(TreeNode { val, left, right })))
     }
 

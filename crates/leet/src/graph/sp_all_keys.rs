@@ -10,8 +10,12 @@ impl Solution {
         let (mut x, mut y, mut mk) = (0, 0, 0);
         for r in 0..n {
             for (c, ch) in (&grid[r]).as_bytes().iter().enumerate() {
-                if *ch == b'@' { (x, y) = (r, c); }
-                if ch.is_ascii_lowercase() { mk = max(mk, *ch - b'a' + 1); }
+                if *ch == b'@' {
+                    (x, y) = (r, c);
+                }
+                if ch.is_ascii_lowercase() {
+                    mk = max(mk, *ch - b'a' + 1);
+                }
             }
         }
         let (mut q, mut vis) = (VecDeque::new(), HashSet::new());
@@ -25,17 +29,28 @@ impl Solution {
             let size = q.len();
             for _ in 0..size {
                 let (cr, cc, ck) = q.pop_front().unwrap();
-                if ck == (1 << mk) - 1 { return res; }
+                if ck == (1 << mk) - 1 {
+                    return res;
+                }
                 for d in dirs.iter() {
-                    let (nr, nc, mut nk) =
-                        (cr.wrapping_add(d.0), cc.wrapping_add(d.1), ck);
-                    if nr > n - 1 || nc > m - 1 { continue; } // usize, no need check < 0
+                    let (nr, nc, mut nk) = (cr.wrapping_add(d.0), cc.wrapping_add(d.1), ck);
+                    if nr > n - 1 || nc > m - 1 {
+                        continue;
+                    } // usize, no need check < 0
                     let ch = grid[nr].as_bytes()[nc];
-                    if ch == b'#' { continue; }
-                    if ch.is_ascii_uppercase() && (nk & (1 << (ch - b'A'))) == 0 { continue; }
-                    if ch.is_ascii_lowercase() { nk |= 1 << (ch - b'a'); }
+                    if ch == b'#' {
+                        continue;
+                    }
+                    if ch.is_ascii_uppercase() && (nk & (1 << (ch - b'A'))) == 0 {
+                        continue;
+                    }
+                    if ch.is_ascii_lowercase() {
+                        nk |= 1 << (ch - b'a');
+                    }
                     let state = (nr, nc, nk);
-                    if vis.contains(&state) { continue; }
+                    if vis.contains(&state) {
+                        continue;
+                    }
                     q.push_back(state);
                     vis.insert(state);
                 }

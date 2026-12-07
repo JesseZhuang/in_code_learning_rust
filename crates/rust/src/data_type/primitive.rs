@@ -1,35 +1,68 @@
 /// primitive data types
-
 use std::any::type_name_of_val;
 use std::mem;
-
 
 pub fn primitives() {
     // vars can be type annotated.
     let logical: bool = true;
-    println!("type of var logical {logical} is {}", type_name_of_val(&logical));
-    let a_float: f64 = 1.0;  // Regular annotation
-    println!("type of var a_float {} is {}", a_float, type_name_of_val(&a_float));
+    println!(
+        "type of var logical {logical} is {}",
+        type_name_of_val(&logical)
+    );
+    let a_float: f64 = 1.0; // Regular annotation
+    println!(
+        "type of var a_float {} is {}",
+        a_float,
+        type_name_of_val(&a_float)
+    );
     let an_integer = 5i32; // Suffix annotation
-    println!("type of var an_integer {} is {}", an_integer, type_name_of_val(&an_integer));
+    println!(
+        "type of var an_integer {} is {}",
+        an_integer,
+        type_name_of_val(&an_integer)
+    );
 
     // Or a default will be used.
     let default_float = 3.0; // `f64`
-    println!("type of var default_float {} is {}", default_float, type_name_of_val(&default_float));
-    let default_integer = 7;   // `i32`
-    println!("type of var default_integer {} is {}", default_integer, type_name_of_val(&default_integer));
+    println!(
+        "type of var default_float {} is {}",
+        default_float,
+        type_name_of_val(&default_float)
+    );
+    let default_integer = 7; // `i32`
+    println!(
+        "type of var default_integer {} is {}",
+        default_integer,
+        type_name_of_val(&default_integer)
+    );
 
     // A type can also be inferred from context
     let mut inferred_type = 12; // Type i64 is inferred from another line, interesting
-    println!("type of var inferred_type {} is {}", inferred_type, type_name_of_val(&inferred_type));
+    println!(
+        "type of var inferred_type {} is {}",
+        inferred_type,
+        type_name_of_val(&inferred_type)
+    );
     inferred_type = 4294967296i64;
-    println!("type of var inferred_type {} is {}", inferred_type, type_name_of_val(&inferred_type));
+    println!(
+        "type of var inferred_type {} is {}",
+        inferred_type,
+        type_name_of_val(&inferred_type)
+    );
 
     // A mutable var's value can be changed.
     let mut mutable = 12; // Mutable `i32`
-    println!("type of var mutable {} is {}", mutable, type_name_of_val(&mutable));
+    println!(
+        "type of var mutable {} is {}",
+        mutable,
+        type_name_of_val(&mutable)
+    );
     mutable = 21;
-    println!("type of var mutable {} is {}", mutable, type_name_of_val(&mutable));
+    println!(
+        "type of var mutable {} is {}",
+        mutable,
+        type_name_of_val(&mutable)
+    );
 
     // Error! The type of a var can't be changed.
     // mutable = true;
@@ -37,16 +70,19 @@ pub fn primitives() {
     // vars can be overwritten with shadowing.
     let mutable = true;
     println!("i32 type is {}", std::any::type_name::<i32>());
-    println!("type of var mutable {} is {}", mutable, type_name_of_val(&mutable));
+    println!(
+        "type of var mutable {} is {}",
+        mutable,
+        type_name_of_val(&mutable)
+    );
 
     let xs: [i32; 5] = [1, 2, 3, 4, 5]; // type signature is superfluous
     println!("array occupies {} bytes", mem::size_of_val(&xs)); // stack allocated, 20 bytes
     println!("address {:p}-{:p}", &xs[0], &xs[1]); // 0x7ff7b49b30bc-0x7ff7b49b30c0,4 bytes each
     let ys = [1; 5];
     println!("address {:p}", &ys[0]); // 0x7ff7b49b317c
-    // todo: address going up, because not recursive?
+                                      // todo: address going up, because not recursive?
 }
-
 
 pub fn type_of<T>(_: &T) -> &str {
     std::any::type_name::<T>()
@@ -69,12 +105,11 @@ mod tests {
         println!("rust void? unit type: {:?}", ())
     }
 
-
     #[test]
     fn test_array_init() {
         let arr = [1, 2, 3];
         assert_eq!("[i32; 3]", type_of(&arr));
-        let arr2 = [1; 10];  // 10 ones
+        let arr2 = [1; 10]; // 10 ones
         for n in arr2 {
             assert_eq!(1, n);
         }
@@ -100,7 +135,7 @@ mod tests {
         for i in 0..arr.len() + 1 {
             match arr.get(i) {
                 Some(val) => assert_eq!(*val, arr[i]),
-                None => println!("out of bound index: {i}")
+                None => println!("out of bound index: {i}"),
             }
         }
         arr.get(2).expect("should panic");
@@ -109,7 +144,7 @@ mod tests {
     #[test]
     fn test_slice() {
         let arr = [1, 2, 3, 4, 5];
-        let slice = &arr[1..3];  // [2,3]
+        let slice = &arr[1..3]; // [2,3]
         assert_eq!(2, slice.len());
         assert_eq!(3, slice[1]);
         for n in slice {

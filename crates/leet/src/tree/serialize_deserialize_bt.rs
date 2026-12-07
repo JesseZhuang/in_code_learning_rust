@@ -146,18 +146,13 @@ mod tests {
     }
 
     /// Compare two trees for structural and value equality.
-    fn trees_equal(
-        a: &Option<Rc<RefCell<TreeNode>>>,
-        b: &Option<Rc<RefCell<TreeNode>>>,
-    ) -> bool {
+    fn trees_equal(a: &Option<Rc<RefCell<TreeNode>>>, b: &Option<Rc<RefCell<TreeNode>>>) -> bool {
         match (a, b) {
             (None, None) => true,
             (Some(a), Some(b)) => {
                 let a = a.borrow();
                 let b = b.borrow();
-                a.val == b.val
-                    && trees_equal(&a.left, &b.left)
-                    && trees_equal(&a.right, &b.right)
+                a.val == b.val && trees_equal(&a.left, &b.left) && trees_equal(&a.right, &b.right)
             }
             _ => false,
         }

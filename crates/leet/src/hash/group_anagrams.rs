@@ -8,7 +8,8 @@ impl Solution {
     /// Time O(n * k log k), Space O(n * k).
     pub fn group_anagrams(strs: Vec<String>) -> Vec<Vec<String>> {
         let mut groups: HashMap<Vec<u8>, Vec<String>> = HashMap::new();
-        for s in strs { // O(n)
+        for s in strs {
+            // O(n)
             let mut key: Vec<u8> = s.bytes().collect();
             key.sort_unstable(); // O(k log k)
             groups.entry(key).or_default().push(s);
@@ -20,9 +21,11 @@ impl Solution {
     /// Time O(n * k), Space O(n * k).
     pub fn group_anagrams_count(strs: Vec<String>) -> Vec<Vec<String>> {
         let mut groups: HashMap<[u8; 26], Vec<String>> = HashMap::new();
-        for s in strs { // O(n)
+        for s in strs {
+            // O(n)
             let mut count = [0u8; 26]; // O(1)
-            for b in s.bytes() { // O(k)
+            for b in s.bytes() {
+                // O(k)
                 count[(b - b'a') as usize] += 1;
             }
             groups.entry(count).or_default().push(s);
@@ -54,8 +57,14 @@ mod tests {
     fn verify(strs: &[&str], expected: Vec<Vec<&str>>) {
         let expected: Vec<Vec<String>> = expected.into_iter().map(|g| to_vec(&g)).collect();
         let input = to_vec(strs);
-        assert_eq!(normalize(expected.clone()), normalize(Solution::group_anagrams(input.clone())));
-        assert_eq!(normalize(expected), normalize(Solution::group_anagrams_count(input)));
+        assert_eq!(
+            normalize(expected.clone()),
+            normalize(Solution::group_anagrams(input.clone()))
+        );
+        assert_eq!(
+            normalize(expected),
+            normalize(Solution::group_anagrams_count(input))
+        );
     }
 
     #[test]

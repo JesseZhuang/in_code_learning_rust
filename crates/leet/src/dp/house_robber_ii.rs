@@ -7,8 +7,12 @@ impl Solution {
     /// O(n) time, O(1) space.
     pub fn rob(nums: Vec<i32>) -> i32 {
         let n = nums.len();
-        if n == 0 { return 0; }
-        if n == 1 { return nums[0]; }
+        if n == 0 {
+            return 0;
+        }
+        if n == 1 {
+            return nums[0];
+        }
         Self::rob_linear(&nums[..n - 1]).max(Self::rob_linear(&nums[1..]))
     }
 

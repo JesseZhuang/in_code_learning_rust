@@ -1,5 +1,5 @@
-use std::collections::BinaryHeap;
 use std::cmp::Reverse;
+use std::collections::BinaryHeap;
 
 pub struct Solution;
 
@@ -45,12 +45,18 @@ mod tests {
 
     #[test]
     fn test_basic() {
-        assert_eq!(Solution::max_score(vec![1, 3, 3, 2], vec![2, 1, 3, 4], 3), 12);
+        assert_eq!(
+            Solution::max_score(vec![1, 3, 3, 2], vec![2, 1, 3, 4], 3),
+            12
+        );
     }
 
     #[test]
     fn test_k_one() {
-        assert_eq!(Solution::max_score(vec![4, 2, 3, 1, 1], vec![7, 5, 10, 9, 6], 1), 30);
+        assert_eq!(
+            Solution::max_score(vec![4, 2, 3, 1, 1], vec![7, 5, 10, 9, 6], 1),
+            30
+        );
     }
 
     #[test]

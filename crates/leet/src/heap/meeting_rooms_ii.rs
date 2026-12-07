@@ -1,5 +1,5 @@
-use std::collections::BinaryHeap;
 use std::cmp::Reverse;
+use std::collections::BinaryHeap;
 
 pub struct Solution;
 
@@ -10,7 +10,8 @@ impl Solution {
         intervals.sort_unstable(); // O(n log n)
         let mut heap: BinaryHeap<Reverse<i32>> = BinaryHeap::new();
 
-        for iv in &intervals { // O(n)
+        for iv in &intervals {
+            // O(n)
             if let Some(&Reverse(earliest_end)) = heap.peek() {
                 if earliest_end <= iv[0] {
                     heap.pop(); // O(log n)
@@ -37,7 +38,8 @@ impl Solution2 {
         let mut rooms = 0;
         let mut end_ptr = 0;
 
-        for i in 0..n { // O(n)
+        for i in 0..n {
+            // O(n)
             if starts[i] < ends[end_ptr] {
                 rooms += 1;
             } else {

@@ -1,7 +1,6 @@
 use std::cell::RefCell;
 use std::cmp::max;
 /// lc 543
-
 use std::rc::Rc;
 
 use crate::structs::tree_node::TreeNode;
@@ -65,7 +64,8 @@ mod tests {
     }
 
     fn tree(vals: &[i32]) -> Option<Rc<RefCell<TreeNode>>> {
-        let opts: Vec<Option<i32>> = vals.iter()
+        let opts: Vec<Option<i32>> = vals
+            .iter()
             .map(|&v| if v == i32::MIN { None } else { Some(v) })
             .collect();
         build_tree(&opts)
@@ -97,7 +97,10 @@ mod tests {
     fn test_linear_left() {
         // 1-2-3-4 (left skewed, depth 3 edges)
         let n = i32::MIN;
-        assert_eq!(Solution::diameter_of_binary_tree(tree(&[1, 2, n, 3, n, 4])), 3);
+        assert_eq!(
+            Solution::diameter_of_binary_tree(tree(&[1, 2, n, 3, n, 4])),
+            3
+        );
     }
 
     #[test]
@@ -127,6 +130,9 @@ mod tests {
         //     / \   / \
         //    4   5 6   7
         // Diameter: 4 (e.g. 4-2-1-3-7)
-        assert_eq!(Solution::diameter_of_binary_tree(tree(&[1, 2, 3, 4, 5, 6, 7])), 4);
+        assert_eq!(
+            Solution::diameter_of_binary_tree(tree(&[1, 2, 3, 4, 5, 6, 7])),
+            4
+        );
     }
 }

@@ -94,7 +94,10 @@ mod tests {
         assert_eq!(Solution::count_substrings_manacher("aaa".to_string()), 6);
         assert_eq!(Solution::count_substrings_manacher("a".to_string()), 1);
         assert_eq!(Solution::count_substrings_manacher("aa".to_string()), 3);
-        assert_eq!(Solution::count_substrings_manacher("racecar".to_string()), 10);
+        assert_eq!(
+            Solution::count_substrings_manacher("racecar".to_string()),
+            10
+        );
         assert_eq!(Solution::count_substrings_manacher("aaaa".to_string()), 10);
         assert_eq!(Solution::count_substrings_manacher("abba".to_string()), 6);
     }

@@ -35,7 +35,10 @@ mod tests {
 
     #[test]
     fn example1() {
-        assert_eq!(Solution::maximum_subarray_sum(&[1, 5, 4, 2, 9, 9, 9], 3), 15);
+        assert_eq!(
+            Solution::maximum_subarray_sum(&[1, 5, 4, 2, 9, 9, 9], 3),
+            15
+        );
     }
 
     #[test]

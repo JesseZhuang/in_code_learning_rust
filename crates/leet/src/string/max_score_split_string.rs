@@ -9,7 +9,11 @@ impl Solution {
         let mut zero = 0i32;
         let mut res = 0i32;
         for i in 0..bytes.len() - 1 {
-            if bytes[i] == b'0' { zero += 1; } else { ones -= 1; }
+            if bytes[i] == b'0' {
+                zero += 1;
+            } else {
+                ones -= 1;
+            }
             res = res.max(zero + ones);
         }
         res

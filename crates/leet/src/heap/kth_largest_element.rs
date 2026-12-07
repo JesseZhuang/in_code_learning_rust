@@ -1,7 +1,7 @@
 // lc 215 - Kth Largest Element in an Array
 
-use std::collections::BinaryHeap;
 use std::cmp::Reverse;
+use std::collections::BinaryHeap;
 
 pub struct Solution;
 

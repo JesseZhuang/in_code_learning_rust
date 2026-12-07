@@ -49,7 +49,10 @@ mod tests {
             (vec![vec![1], vec![2], vec![3]], 6),
             (vec![vec![1, 2], vec![1, 1]], 3),
             (vec![vec![0, 0], vec![0, 0]], 0),
-            (vec![vec![100, 100, 100], vec![100, 1, 100], vec![100, 1, 1]], 203),
+            (
+                vec![vec![100, 100, 100], vec![100, 1, 100], vec![100, 1, 1]],
+                203,
+            ),
             (vec![vec![1, 100], vec![1, 1]], 3),
         ];
         for (mut grid, expected) in cases {
@@ -66,7 +69,10 @@ mod tests {
             (vec![vec![1], vec![2], vec![3]], 6),
             (vec![vec![1, 2], vec![1, 1]], 3),
             (vec![vec![0, 0], vec![0, 0]], 0),
-            (vec![vec![100, 100, 100], vec![100, 1, 100], vec![100, 1, 1]], 203),
+            (
+                vec![vec![100, 100, 100], vec![100, 1, 100], vec![100, 1, 1]],
+                203,
+            ),
             (vec![vec![1, 100], vec![1, 1]], 3),
         ];
         for (grid, expected) in cases {

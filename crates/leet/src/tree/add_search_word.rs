@@ -2,7 +2,6 @@
 ///
 /// Design a data structure that supports adding words and searching with '.' wildcards.
 /// Uses a HashMap-based trie where each node maps char -> child node.
-
 use std::collections::HashMap;
 
 #[derive(Default)]
@@ -144,8 +143,8 @@ mod tests {
         let mut dict = WordDictionary::new();
         dict.add_word("hello".to_string());
         dict.add_word("hallo".to_string());
-        assert!(dict.search("h.llo".to_string()));  // matches both
-        assert!(dict.search("he.lo".to_string()));   // matches hello
-        assert!(!dict.search("h.lp.".to_string()));  // no match
+        assert!(dict.search("h.llo".to_string())); // matches both
+        assert!(dict.search("he.lo".to_string())); // matches hello
+        assert!(!dict.search("h.lp.".to_string())); // no match
     }
 }

@@ -1,5 +1,4 @@
 /// leet 465, lint 707
-
 use std::collections::HashMap;
 
 pub struct Solution;
@@ -59,11 +58,7 @@ mod tests {
         );
         assert_eq!(
             2,
-            Solution::min_transfers(vec![
-                vec![0, 1, 10],
-                vec![1, 2, 15],
-                vec![2, 3, 10]
-            ])
+            Solution::min_transfers(vec![vec![0, 1, 10], vec![1, 2, 15], vec![2, 3, 10]])
         );
     }
 }

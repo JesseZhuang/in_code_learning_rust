@@ -1,5 +1,4 @@
 /// leet 2415
-
 use std::cell::RefCell;
 use std::rc::Rc;
 
@@ -14,7 +13,11 @@ pub struct TreeNode {
 
 impl TreeNode {
     pub fn new(val: i32) -> Self {
-        TreeNode { val, left: None, right: None }
+        TreeNode {
+            val,
+            left: None,
+            right: None,
+        }
     }
 }
 
@@ -117,6 +120,9 @@ mod tests {
     fn test_reverse_odd_levels_example3() {
         let root = build_tree(&[0, 1, 2, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2]);
         let result = Solution::reverse_odd_levels(root);
-        assert_eq!(level_order(&result), vec![0, 2, 1, 0, 0, 0, 0, 2, 2, 2, 2, 1, 1, 1, 1]);
+        assert_eq!(
+            level_order(&result),
+            vec![0, 2, 1, 0, 0, 0, 0, 2, 2, 2, 2, 1, 1, 1, 1]
+        );
     }
 }

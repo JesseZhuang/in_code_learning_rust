@@ -143,7 +143,10 @@ mod tests {
 
     #[test]
     fn test_none() {
-        assert_eq!(tree_to_vec(&Solution::invert_tree(None)), Vec::<Option<i32>>::new());
+        assert_eq!(
+            tree_to_vec(&Solution::invert_tree(None)),
+            Vec::<Option<i32>>::new()
+        );
     }
 
     #[test]
@@ -159,10 +162,7 @@ mod tests {
         let n = i32::MIN;
         let root = tree(&[1, 2, n, 3]);
         let inverted = Solution::invert_tree(root);
-        assert_eq!(
-            tree_to_vec(&inverted),
-            to_opts(&[1, n, 2, n, 3])
-        );
+        assert_eq!(tree_to_vec(&inverted), to_opts(&[1, n, 2, n, 3]));
     }
 
     #[test]
@@ -181,10 +181,7 @@ mod tests {
         let n = i32::MIN;
         let root = tree(&[1, 2, 3, 4, n, n, 5]);
         let inverted = Solution::invert_tree(root);
-        assert_eq!(
-            tree_to_vec(&inverted),
-            to_opts(&[1, 3, 2, 5, n, n, 4])
-        );
+        assert_eq!(tree_to_vec(&inverted), to_opts(&[1, 3, 2, 5, n, n, 4]));
     }
 
     // ---- Iterative BFS tests ----
@@ -223,10 +220,7 @@ mod tests {
         let n = i32::MIN;
         let root = tree(&[1, 2, n, 3]);
         let inverted = Solution::invert_tree_bfs(root);
-        assert_eq!(
-            tree_to_vec(&inverted),
-            to_opts(&[1, n, 2, n, 3])
-        );
+        assert_eq!(tree_to_vec(&inverted), to_opts(&[1, n, 2, n, 3]));
     }
 
     #[test]
@@ -234,9 +228,6 @@ mod tests {
         let n = i32::MIN;
         let root = tree(&[1, 2, 3, 4, n, n, 5]);
         let inverted = Solution::invert_tree_bfs(root);
-        assert_eq!(
-            tree_to_vec(&inverted),
-            to_opts(&[1, 3, 2, 5, n, n, 4])
-        );
+        assert_eq!(tree_to_vec(&inverted), to_opts(&[1, 3, 2, 5, n, n, 4]));
     }
 }

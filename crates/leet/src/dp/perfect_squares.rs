@@ -80,7 +80,12 @@ mod tests {
             (9999, 4),
         ];
         for (n, expected) in &cases {
-            assert_eq!(Solution::num_squares(*n), *expected, "dp failed for n={}", n);
+            assert_eq!(
+                Solution::num_squares(*n),
+                *expected,
+                "dp failed for n={}",
+                n
+            );
             assert_eq!(
                 Solution::num_squares_math(*n),
                 *expected,

@@ -51,8 +51,16 @@ impl Solution {
         let (mut a, mut b) = (p.clone(), q.clone());
         while a.borrow().val != b.borrow().val {
             let (ap, bp) = (a.borrow().parent.clone(), b.borrow().parent.clone());
-            a = if ap.is_none() { q.clone() } else { ap?.upgrade()? };
-            b = if bp.is_none() { p.clone() } else { bp?.upgrade()? };
+            a = if ap.is_none() {
+                q.clone()
+            } else {
+                ap?.upgrade()?
+            };
+            b = if bp.is_none() {
+                p.clone()
+            } else {
+                bp?.upgrade()?
+            };
         }
         Some(a)
     }
@@ -67,7 +75,7 @@ mod tests {
     fn test_lca() {
         // {4,3,7,#,#,5,6},3,5
         let root = Node::new_ptr(4); // root 4
-        // first layer: 3,7
+                                     // first layer: 3,7
         let (left, right) = (Node::new_ptr(3), Node::new_ptr(7));
         Node::connect(root.clone(), left.clone(), right.clone());
         // second layer under 7: 5,6
@@ -151,15 +159,27 @@ mod tests {
         //         ),
         //     },
         // }
-        println!("{:#?}", left.borrow().parent.as_ref()
-            .expect("parent is not None").upgrade());
+        println!(
+            "{:#?}",
+            left.borrow()
+                .parent
+                .as_ref()
+                .expect("parent is not None")
+                .upgrade()
+        );
         println!("{:#?}", left.borrow().parent);
         // Some(
         //     (Weak),
         // )
         // borrow left interior RefCell second time, multiple immutable borrows
-        println!("{:#?}", left.borrow().parent.as_ref()
-            .expect("parent is not None").upgrade());
+        println!(
+            "{:#?}",
+            left.borrow()
+                .parent
+                .as_ref()
+                .expect("parent is not None")
+                .upgrade()
+        );
         // Some(
         //     RefCell {
         //         value: Node {
@@ -210,7 +230,10 @@ mod tests {
         assert_ne!(n1.as_ref().expect("").borrow().val, n2n.borrow().val);
         n2 = Some(Node::new_ptr(1));
         // unwraps moves content in option, as_ref then expect does not
-        assert_eq!(n1.as_ref().expect("").borrow().val, n2.unwrap().borrow().val);
+        assert_eq!(
+            n1.as_ref().expect("").borrow().val,
+            n2.unwrap().borrow().val
+        );
     }
 
     #[test]

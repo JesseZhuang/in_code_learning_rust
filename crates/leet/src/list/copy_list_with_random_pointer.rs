@@ -13,9 +13,7 @@ impl Solution {
     /// Simulates the hash map approach: iterate through the original list,
     /// create a copy of each node, and map old indices to new indices.
     /// Then set random pointers using the mapping.
-    pub fn copy_random_list_hashmap(
-        head: &[(i32, Option<usize>)],
-    ) -> Vec<(i32, Option<usize>)> {
+    pub fn copy_random_list_hashmap(head: &[(i32, Option<usize>)]) -> Vec<(i32, Option<usize>)> {
         use std::collections::HashMap;
 
         if head.is_empty() {
@@ -51,17 +49,13 @@ impl Solution {
     /// O(1) extra space interleaving approach conceptually but in Rust's
     /// index-based representation it simplifies to a direct clone with
     /// index remapping.
-    pub fn copy_random_list_direct(
-        head: &[(i32, Option<usize>)],
-    ) -> Vec<(i32, Option<usize>)> {
+    pub fn copy_random_list_direct(head: &[(i32, Option<usize>)]) -> Vec<(i32, Option<usize>)> {
         if head.is_empty() {
             return vec![];
         }
 
         // Direct copy: since indices are stable, we just copy each element
-        head.iter()
-            .map(|&(val, random)| (val, random))
-            .collect()
+        head.iter().map(|&(val, random)| (val, random)).collect()
     }
 }
 
@@ -124,22 +118,13 @@ mod tests {
 
     #[test]
     fn test_all_random_to_last() {
-        let input = vec![
-            (1, Some(3)),
-            (2, Some(3)),
-            (3, Some(3)),
-            (4, Some(3)),
-        ];
+        let input = vec![(1, Some(3)), (2, Some(3)), (3, Some(3)), (4, Some(3))];
         run_both(&input, &input);
     }
 
     #[test]
     fn test_negative_values() {
-        let input = vec![
-            (-1, Some(2)),
-            (-10000, None),
-            (10000, Some(0)),
-        ];
+        let input = vec![(-1, Some(2)), (-10000, None), (10000, Some(0))];
         run_both(&input, &input);
     }
 }

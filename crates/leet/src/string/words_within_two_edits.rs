@@ -5,24 +5,20 @@ use crate::structs::trie_node::TrieNode;
 pub struct Solution;
 
 impl Solution {
-    /// Brute force: compare each query against every dictionary word char by char.
+    /// Brute force: compare each query against every dictionary word char by char. 3ms, 2.39mb.
     /// Time O(q * d * m), Space O(1) extra.
     pub fn two_edit_words(queries: Vec<String>, dictionary: Vec<String>) -> Vec<String> {
         queries
             .into_iter()
             .filter(|q| {
-                dictionary.iter().any(|d| {
-                    q.chars()
-                        .zip(d.chars())
-                        .filter(|(a, b)| a != b)
-                        .count()
-                        <= 2
-                })
+                dictionary
+                    .iter()
+                    .any(|d| q.chars().zip(d.chars()).filter(|(a, b)| a != b).count() <= 2)
             })
             .collect()
     }
 
-    /// Trie + DFS: build a trie from dictionary, then DFS each query allowing up to 2 mismatches.
+    /// Trie + DFS: build a trie from dictionary, then DFS each query allowing up to 2 mismatches. 4ms, 5.38mb.
     /// Time O(d * m) build + O(q * 26^2 * m) worst-case query, Space O(d * m).
     pub fn two_edit_words_trie(queries: Vec<String>, dictionary: Vec<String>) -> Vec<String> {
         let mut root = TrieNode::new();

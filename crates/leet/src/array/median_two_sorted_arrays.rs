@@ -83,12 +83,21 @@ mod tests {
 
     #[test]
     fn test_binary_search() {
-        assert_eq!(Solution::find_median_sorted_arrays(vec![1, 3], vec![2]), 2.0);
-        assert_eq!(Solution::find_median_sorted_arrays(vec![1, 2], vec![3, 4]), 2.5);
+        assert_eq!(
+            Solution::find_median_sorted_arrays(vec![1, 3], vec![2]),
+            2.0
+        );
+        assert_eq!(
+            Solution::find_median_sorted_arrays(vec![1, 2], vec![3, 4]),
+            2.5
+        );
         assert_eq!(Solution::find_median_sorted_arrays(vec![], vec![1]), 1.0);
         assert_eq!(Solution::find_median_sorted_arrays(vec![2], vec![]), 2.0);
         assert_eq!(Solution::find_median_sorted_arrays(vec![1], vec![2]), 1.5);
-        assert_eq!(Solution::find_median_sorted_arrays(vec![1, 2], vec![3, 4, 5]), 3.0);
+        assert_eq!(
+            Solution::find_median_sorted_arrays(vec![1, 2], vec![3, 4, 5]),
+            3.0
+        );
         assert_eq!(
             Solution::find_median_sorted_arrays(vec![-5, -3, -1], vec![0, 2, 4]),
             -0.5
@@ -97,12 +106,30 @@ mod tests {
 
     #[test]
     fn test_merge() {
-        assert_eq!(Solution::find_median_sorted_arrays_merge(vec![1, 3], vec![2]), 2.0);
-        assert_eq!(Solution::find_median_sorted_arrays_merge(vec![1, 2], vec![3, 4]), 2.5);
-        assert_eq!(Solution::find_median_sorted_arrays_merge(vec![], vec![1]), 1.0);
-        assert_eq!(Solution::find_median_sorted_arrays_merge(vec![2], vec![]), 2.0);
-        assert_eq!(Solution::find_median_sorted_arrays_merge(vec![1], vec![2]), 1.5);
-        assert_eq!(Solution::find_median_sorted_arrays_merge(vec![1, 2], vec![3, 4, 5]), 3.0);
+        assert_eq!(
+            Solution::find_median_sorted_arrays_merge(vec![1, 3], vec![2]),
+            2.0
+        );
+        assert_eq!(
+            Solution::find_median_sorted_arrays_merge(vec![1, 2], vec![3, 4]),
+            2.5
+        );
+        assert_eq!(
+            Solution::find_median_sorted_arrays_merge(vec![], vec![1]),
+            1.0
+        );
+        assert_eq!(
+            Solution::find_median_sorted_arrays_merge(vec![2], vec![]),
+            2.0
+        );
+        assert_eq!(
+            Solution::find_median_sorted_arrays_merge(vec![1], vec![2]),
+            1.5
+        );
+        assert_eq!(
+            Solution::find_median_sorted_arrays_merge(vec![1, 2], vec![3, 4, 5]),
+            3.0
+        );
         assert_eq!(
             Solution::find_median_sorted_arrays_merge(vec![-5, -3, -1], vec![0, 2, 4]),
             -0.5

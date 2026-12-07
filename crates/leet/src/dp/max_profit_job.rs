@@ -16,11 +16,7 @@ impl Solution {
         tm.insert(0, 0);
 
         for (s, e, p) in jobs {
-            let base = tm
-                .range(..=s)
-                .next_back()
-                .map(|(_, &v)| v)
-                .unwrap_or(0);
+            let base = tm.range(..=s).next_back().map(|(_, &v)| v).unwrap_or(0);
             let new_profit = base + p;
             let max_so_far = tm.iter().next_back().map(|(_, &v)| v).unwrap_or(0);
             if new_profit > max_so_far {
@@ -61,20 +57,12 @@ pub struct Solution2;
 mod tests {
     use crate::dp::max_profit_job::{Solution, Solution2};
 
-    fn assert_both(
-        start: Vec<i32>,
-        end: Vec<i32>,
-        profit: Vec<i32>,
-        expected: i32,
-    ) {
+    fn assert_both(start: Vec<i32>, end: Vec<i32>, profit: Vec<i32>, expected: i32) {
         assert_eq!(
             expected,
             Solution::job_scheduling(start.clone(), end.clone(), profit.clone())
         );
-        assert_eq!(
-            expected,
-            Solution2::job_scheduling(start, end, profit)
-        );
+        assert_eq!(expected, Solution2::job_scheduling(start, end, profit));
     }
 
     #[test]

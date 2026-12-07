@@ -36,10 +36,7 @@ mod tests {
             Solution::shortest_palindrome("aacecaaa".to_string()),
             "aaacecaaa"
         );
-        assert_eq!(
-            Solution::shortest_palindrome("abcd".to_string()),
-            "dcbabcd"
-        );
+        assert_eq!(Solution::shortest_palindrome("abcd".to_string()), "dcbabcd");
         assert_eq!(Solution::shortest_palindrome("".to_string()), "");
         assert_eq!(Solution::shortest_palindrome("a".to_string()), "a");
         assert_eq!(Solution::shortest_palindrome("aba".to_string()), "aba");

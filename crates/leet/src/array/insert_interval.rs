@@ -44,7 +44,13 @@ mod tests {
         assert_eq!(
             vec![vec![1, 2], vec![3, 10], vec![12, 16]],
             Solution::insert(
-                vec![vec![1, 2], vec![3, 5], vec![6, 7], vec![8, 10], vec![12, 16]],
+                vec![
+                    vec![1, 2],
+                    vec![3, 5],
+                    vec![6, 7],
+                    vec![8, 10],
+                    vec![12, 16]
+                ],
                 vec![4, 8]
             )
         );
@@ -52,10 +58,7 @@ mod tests {
 
     #[test]
     fn empty_intervals() {
-        assert_eq!(
-            vec![vec![5, 7]],
-            Solution::insert(vec![], vec![5, 7])
-        );
+        assert_eq!(vec![vec![5, 7]], Solution::insert(vec![], vec![5, 7]));
     }
 
     #[test]

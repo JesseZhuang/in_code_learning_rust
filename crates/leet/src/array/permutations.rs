@@ -69,8 +69,12 @@ mod tests {
         assert_eq!(
             sorted(Solution::permute(vec![1, 2, 3])),
             sorted(vec![
-                vec![1, 2, 3], vec![1, 3, 2], vec![2, 1, 3],
-                vec![2, 3, 1], vec![3, 1, 2], vec![3, 2, 1],
+                vec![1, 2, 3],
+                vec![1, 3, 2],
+                vec![2, 1, 3],
+                vec![2, 3, 1],
+                vec![3, 1, 2],
+                vec![3, 2, 1],
             ])
         );
     }
@@ -82,7 +86,10 @@ mod tests {
         assert_eq!(sorted(Solution::permute_insert(vec![1])).len(), 1);
         assert_eq!(sorted(Solution::permute_insert(vec![-1, 0])).len(), 2);
         assert_eq!(sorted(Solution::permute_insert(vec![1, 2, 3, 4])).len(), 24);
-        assert_eq!(sorted(Solution::permute_insert(vec![1, 2, 3, 4, 5, 6])).len(), 720);
+        assert_eq!(
+            sorted(Solution::permute_insert(vec![1, 2, 3, 4, 5, 6])).len(),
+            720
+        );
 
         // Both methods produce same results
         assert_eq!(

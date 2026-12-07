@@ -9,12 +9,14 @@ impl Solution {
     pub fn is_palindrome(head: Option<Box<ListNode>>) -> bool {
         let mut vals = Vec::new();
         let mut cur = &head;
-        while let Some(node) = cur { // O(n)
+        while let Some(node) = cur {
+            // O(n)
             vals.push(node.val);
             cur = &node.next;
         }
         let (mut l, mut r) = (0, vals.len());
-        while l < r { // O(n/2)
+        while l < r {
+            // O(n/2)
             r -= 1;
             if vals[l] != vals[r] {
                 return false;
@@ -38,7 +40,8 @@ impl Solution {
         let n = vals.len();
         let mut stack: Vec<i32> = vals[..n / 2].to_vec(); // O(n/2)
         let start = if n % 2 == 0 { n / 2 } else { n / 2 + 1 }; // odd: skip middle
-        for &v in &vals[start..] { // O(n/2)
+        for &v in &vals[start..] {
+            // O(n/2)
             if stack.pop() != Some(v) {
                 return false;
             }

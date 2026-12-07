@@ -31,7 +31,11 @@ impl Solution {
         }
 
         let ans = dist[1..=n].iter().copied().max().unwrap();
-        if ans == i32::MAX { -1 } else { ans }
+        if ans == i32::MAX {
+            -1
+        } else {
+            ans
+        }
     }
 }
 
@@ -42,23 +46,17 @@ mod tests {
     #[test]
     fn test_network_delay_time() {
         assert_eq!(
-            Solution::network_delay_time(vec![vec![2,1,1], vec![2,3,1], vec![3,4,1]], 4, 2),
+            Solution::network_delay_time(vec![vec![2, 1, 1], vec![2, 3, 1], vec![3, 4, 1]], 4, 2),
             2
         );
+        assert_eq!(Solution::network_delay_time(vec![vec![1, 2, 1]], 2, 1), 1);
+        assert_eq!(Solution::network_delay_time(vec![vec![1, 2, 1]], 2, 2), -1);
         assert_eq!(
-            Solution::network_delay_time(vec![vec![1,2,1]], 2, 1),
-            1
-        );
-        assert_eq!(
-            Solution::network_delay_time(vec![vec![1,2,1]], 2, 2),
-            -1
-        );
-        assert_eq!(
-            Solution::network_delay_time(vec![vec![1,2,1], vec![1,3,4], vec![2,3,2]], 3, 1),
+            Solution::network_delay_time(vec![vec![1, 2, 1], vec![1, 3, 4], vec![2, 3, 2]], 3, 1),
             3
         );
         assert_eq!(
-            Solution::network_delay_time(vec![vec![1,2,1], vec![3,2,1]], 3, 1),
+            Solution::network_delay_time(vec![vec![1, 2, 1], vec![3, 2, 1]], 3, 1),
             -1
         );
     }

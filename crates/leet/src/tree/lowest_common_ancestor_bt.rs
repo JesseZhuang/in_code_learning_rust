@@ -1,5 +1,4 @@
 /// LeetCode 236: Lowest Common Ancestor of a Binary Tree
-
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::rc::Rc;
@@ -70,7 +69,9 @@ impl Solution2 {
         let mut cur_val = Some(p_val);
         while let Some(v) = cur_val {
             ancestors.insert(v);
-            cur_val = parent.get(&v).and_then(|p| p.as_ref().map(|n| n.borrow().val));
+            cur_val = parent
+                .get(&v)
+                .and_then(|p| p.as_ref().map(|n| n.borrow().val));
         }
 
         // Walk up from q until we hit an ancestor of p
@@ -80,7 +81,9 @@ impl Solution2 {
                 // Find and return the node with this value
                 return Self::find_node(&root, v);
             }
-            cur_val = parent.get(&v).and_then(|p| p.as_ref().map(|n| n.borrow().val));
+            cur_val = parent
+                .get(&v)
+                .and_then(|p| p.as_ref().map(|n| n.borrow().val));
         }
         None
     }
@@ -90,8 +93,7 @@ impl Solution2 {
         if n.borrow().val == val {
             return root.clone();
         }
-        Self::find_node(&n.borrow().left, val)
-            .or_else(|| Self::find_node(&n.borrow().right, val))
+        Self::find_node(&n.borrow().left, val).or_else(|| Self::find_node(&n.borrow().right, val))
     }
 }
 
@@ -116,7 +118,11 @@ mod tests {
             let node = queue.pop_front().unwrap();
             if i < vals.len() {
                 if let Some(v) = vals[i] {
-                    let left = Rc::new(RefCell::new(TreeNode { val: v, left: None, right: None }));
+                    let left = Rc::new(RefCell::new(TreeNode {
+                        val: v,
+                        left: None,
+                        right: None,
+                    }));
                     node.borrow_mut().left = Some(left.clone());
                     queue.push_back(left);
                 }
@@ -124,7 +130,11 @@ mod tests {
             }
             if i < vals.len() {
                 if let Some(v) = vals[i] {
-                    let right = Rc::new(RefCell::new(TreeNode { val: v, left: None, right: None }));
+                    let right = Rc::new(RefCell::new(TreeNode {
+                        val: v,
+                        left: None,
+                        right: None,
+                    }));
                     node.borrow_mut().right = Some(right.clone());
                     queue.push_back(right);
                 }
@@ -149,8 +159,17 @@ mod tests {
     //  Tree: [3,5,1,6,2,0,8,null,null,7,4]
     fn big_tree() -> Node {
         build_tree(&[
-            Some(3), Some(5), Some(1), Some(6), Some(2),
-            Some(0), Some(8), None, None, Some(7), Some(4),
+            Some(3),
+            Some(5),
+            Some(1),
+            Some(6),
+            Some(2),
+            Some(0),
+            Some(8),
+            None,
+            None,
+            Some(7),
+            Some(4),
         ])
     }
 

@@ -77,22 +77,8 @@ mod tests {
             Solution::max_candies(
                 vec![1, 0, 0, 0, 0, 0],
                 vec![1, 1, 1, 1, 1, 1],
-                vec![
-                    vec![1, 2, 3, 4, 5],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                ],
-                vec![
-                    vec![1, 2, 3, 4, 5],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                    vec![],
-                ],
+                vec![vec![1, 2, 3, 4, 5], vec![], vec![], vec![], vec![], vec![],],
+                vec![vec![1, 2, 3, 4, 5], vec![], vec![], vec![], vec![], vec![],],
                 vec![0],
             ),
             6
@@ -116,13 +102,7 @@ mod tests {
     #[test]
     fn single_open() {
         assert_eq!(
-            Solution::max_candies(
-                vec![1],
-                vec![42],
-                vec![vec![]],
-                vec![vec![]],
-                vec![0],
-            ),
+            Solution::max_candies(vec![1], vec![42], vec![vec![]], vec![vec![]], vec![0],),
             42
         );
     }
@@ -130,13 +110,7 @@ mod tests {
     #[test]
     fn single_closed() {
         assert_eq!(
-            Solution::max_candies(
-                vec![0],
-                vec![42],
-                vec![vec![]],
-                vec![vec![]],
-                vec![0],
-            ),
+            Solution::max_candies(vec![0], vec![42], vec![vec![]], vec![vec![]], vec![0],),
             0
         );
     }

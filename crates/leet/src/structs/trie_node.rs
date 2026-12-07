@@ -8,7 +8,9 @@ pub struct TrieNode {
 }
 
 impl TrieNode {
-    pub fn new() -> Self { TrieNode::default() }
+    pub fn new() -> Self {
+        TrieNode::default()
+    }
     pub fn insert(&mut self, word: &str) {
         // word.chars().fold(
         //     self, |node, c| node.next.entry(c).or_default())
@@ -35,7 +37,7 @@ impl TrieNode {
         for c in s.chars() {
             match cur.next.get(&c) {
                 Some(node) => cur = node,
-                None => return None
+                None => return None,
             }
         }
         Some(cur)

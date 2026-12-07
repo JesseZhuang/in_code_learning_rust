@@ -10,8 +10,8 @@ impl Solution {
         let mut res: Option<Box<ListNode>> = None;
         let mut cur = head;
         while let Some(mut node) = cur {
-            cur = node.next.take();   // detach successor before re-pointing next
-            node.next = res;          // reverse: point at previously-built reversed prefix
+            cur = node.next.take(); // detach successor before re-pointing next
+            node.next = res; // reverse: point at previously-built reversed prefix
             res = Some(node);
         }
         res
@@ -22,7 +22,7 @@ impl Solution {
         match head {
             None => None,
             Some(mut node) => match node.next.take() {
-                None => Some(node),                  // single node, already reversed
+                None => Some(node), // single node, already reversed
                 Some(next) => {
                     let mut new_head = Self::reverse_list_recursive(Some(next))
                         .expect("non-empty after recursion");

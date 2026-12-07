@@ -9,7 +9,6 @@ struct Person<'a> {
     age: u8,
 }
 
-
 pub fn structures() {
     // Create struct with field init shorthand
     let name = "Peter";
@@ -38,7 +37,9 @@ impl fmt::Display for IntList {
     fn fmt(&self, f: &mut Formatter) -> fmt::Result {
         write!(f, "[")?;
         for (i, num) in (&self.0).iter().enumerate() {
-            if i != 0 { write!(f, ", ")?; }
+            if i != 0 {
+                write!(f, ", ")?;
+            }
             write!(f, "{i}: {num}")?;
         }
         write!(f, "]")
@@ -74,8 +75,14 @@ mod tests {
 
     #[test]
     fn test_update_syntax() {
-        let sam = Person { name: "Sam", age: 12 };
-        let miles = Person { name: "Miles", ..sam }; // remaining attributes from sam
+        let sam = Person {
+            name: "Sam",
+            age: 12,
+        };
+        let miles = Person {
+            name: "Miles",
+            ..sam
+        }; // remaining attributes from sam
         assert_eq!(12, miles.age);
     }
 }

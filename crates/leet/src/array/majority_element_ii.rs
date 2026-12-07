@@ -1,5 +1,4 @@
 /// LeetCode 229 - Majority Element II
-
 use std::collections::HashMap;
 
 pub struct Solution;
@@ -110,15 +109,15 @@ mod tests {
     #[test]
     fn all_same() {
         assert_eq!(Solution::majority_element(vec![5, 5, 5, 5]), vec![5]);
-        assert_eq!(Solution::majority_element_hashmap(vec![5, 5, 5, 5]), vec![5]);
+        assert_eq!(
+            Solution::majority_element_hashmap(vec![5, 5, 5, 5]),
+            vec![5]
+        );
     }
 
     #[test]
     fn negative_numbers() {
-        assert_eq!(
-            Solution::majority_element(vec![-1, -1, -1, 2, 3]),
-            vec![-1]
-        );
+        assert_eq!(Solution::majority_element(vec![-1, -1, -1, 2, 3]), vec![-1]);
         assert_eq!(
             Solution::majority_element_hashmap(vec![-1, -1, -1, 2, 3]),
             vec![-1]
