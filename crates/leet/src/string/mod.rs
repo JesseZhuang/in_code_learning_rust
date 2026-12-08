@@ -10,6 +10,7 @@ pub mod letter_combinations_phone_number;
 mod largest_substring_between_two_equal_characters;
 mod longest_palindromic_substring;
 pub mod longest_semi_repetitive_substring;
+pub mod make_the_string_great;
 mod max_score_split_string;
 pub mod merge_strings_alternately;
 mod min_changes_binary_string;
