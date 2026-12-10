@@ -48,6 +48,14 @@ mod tests {
     }
 
     #[test]
+    fn chooses_highest_profit_among_all_affordable_projects() {
+        assert_eq!(
+            Solution::find_maximized_capital(2, 2, vec![1, 2, 3], vec![0, 1, 2]),
+            7
+        );
+    }
+
+    #[test]
     fn k_larger_than_projects() {
         assert_eq!(
             Solution::find_maximized_capital(5, 0, vec![1, 2], vec![0, 0]),
