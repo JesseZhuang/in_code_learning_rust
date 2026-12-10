@@ -15,6 +15,7 @@ mod grid_game;
 mod house_robber;
 mod house_robber_ii;
 pub mod interleaving_string;
+pub mod integer_break;
 mod lcss;
 pub mod longest_increasing_subsequence;
 pub mod longest_palindromic_subsequence;
