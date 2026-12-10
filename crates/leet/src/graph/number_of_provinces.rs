@@ -2,7 +2,8 @@
 pub struct Solution;
 
 impl Solution {
-    /// DFS iterative with stack. O(n^2) time, O(n) space.
+    /// DFS iterative with stack. O(n^2) time and O(n^2) worst-case space because marking on pop
+    /// can leave duplicate city entries on the stack.
     pub fn find_circle_num(is_connected: &Vec<Vec<i32>>) -> i32 {
         let n = is_connected.len();
         let mut visited = vec![false; n]; // O(n) space
