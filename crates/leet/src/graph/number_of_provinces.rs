@@ -131,4 +131,18 @@ mod tests {
             2,
         );
     }
+
+    #[test]
+    fn union_find_merges_lower_rank_first_root() {
+        // The first root is a singleton when it joins the larger component.
+        run(
+            &[
+                &[1, 0, 1, 1],
+                &[0, 1, 0, 1],
+                &[1, 0, 1, 0],
+                &[1, 1, 0, 1],
+            ],
+            1,
+        );
+    }
 }
