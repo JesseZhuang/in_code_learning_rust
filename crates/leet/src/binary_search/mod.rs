@@ -1,5 +1,6 @@
 pub mod capacity_ship_packages;
 pub mod flowers_in_full_bloom;
+pub mod magnetic_force;
 pub mod min_days_bouquets;
 pub mod minimize_max_difference_of_pairs;
 pub mod minimum_operations_to_make_all_array_elements_equal;
